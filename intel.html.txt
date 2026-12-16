@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="th" class="size-large">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>RUESI 15 MOVE — ฤาษีดัดตนพื้นฐาน ๑๕ ท่า</title>
+  <meta name="claude:search" content="เว็บแอปฝึกฤาษีดัดตนพื้นฐาน 15 ท่า มีบัตรคำพลิกดูวิธีทำ ตัวจับเวลา 15 วินาที 3 รอบพร้อมจังหวะหายใจ เสียงบรรยายภาษาไทย โหมดสุ่มท่า ข้อมูลเส้นประธานสิบ และดนตรีไทยผ่อนคลาย โทนสีเขียวมอสและเหลืองขมิ้น ตัวอักษรปรับขนาดได้ คล้ายแอปโยคะหรือแอปออกกำลังกายสำหรับผู้สูงวัย" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
+  <!-- Google Fonts: Prompt & Sarabun for clean Thai legibility across ages -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['"Prompt"', 'system-ui', 'sans-serif'],
+            body: ['"Sarabun"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F7F8F4',
+            moss: '#2A5C4B',
+            mossDark: '#1C4134',
+            mossSoft: '#E6F0EC',
+            turmeric: '#D4882A',
+            turmericDark: '#AD6B1B',
+            turmericSoft: '#FDF3E5',
+            terracotta: '#C86A4B',
+            ink: '#18221D',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --type-scale: 1.12;
+      color-scheme: light;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html.size-normal {
+      --type-scale: 1;
+    }
+
+    html.size-large {
+      --type-scale: 1.12;
+    }
+
+    html.size-xlarge {
+      --type-scale: 1.26;
+    }
+
+    html {
+      font-size: calc(16px * var(--type-scale));
+      scroll-behavior: smooth;
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+      font-family: 'Sarabun', system-ui, sans-serif;
+      background-color: #F7F8F4;
+      color: #18221D;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(42, 92, 75, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(212, 136, 42, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(200, 106, 75, 0.05) 0px, transparent 55%);
+      min-height: 100vh;
+    }
+
+    /* Keep the translucent phone status bar area readable behind the sticky header */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 45;
+    }
+
+    header.sticky {
+      top: env(safe-area-inset-top, 0px);
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Prompt', system-ui, sans-serif;
+    }
+
+    /* 3D Flashcard Flip */
+    .flashcard-stage {
+      perspective: 1400px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Hide scrollbar for clean pill strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Visual highlight for currently spoken text */
+    .spoken-focus {
+      outline: 3px solid #D4882A !important;
+      background-color: #FDF3E5 !important;
+      box-shadow: 0 0 0 6px rgba(212, 136, 42, 0.16) !important;
+      transition: all 0.25s ease;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.75; }
+    }
+    .voice-dot-active {
+      animation: pulseDot 1.3s ease-in-out infinite;
+    }
+
+    @keyframes spinShuffle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    .is-shuffling {
+      animation: spinShuffle 0.15s ease-in-out infinite;
+    }
+
+    .pose-art svg {
+      width: 100%;
+      height: 100%;
+      max-height: 215px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-ink pb-10">
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/90 shadow-2xs">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- App Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-moss text-white flex items-center justify-center shadow-2xs shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3c-2.5 3.5-3.5 6.5-3.5 9.5 0 2.5 1.5 4.5 3.5 5.5 2-1 3.5-3 3.5-5.5 0-3-1-6-3.5-9.5z" fill="currentColor" fill-opacity="0.22"/>
+            <path d="M12 18c-3.5-1-6.5-3.5-7.5-7 3 0 5.5 1.5 7.5 4M12 18c3.5-1 6.5-3.5 7.5-7-3 0-5.5 1.5-7.5 4"/>
+            <path d="M4 19.5c4 1 12 1 16 0" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-heading font-extrabold text-base sm:text-xl text-mossDark tracking-tight leading-none">
+              RUESI 15 MOVE
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-heading font-semibold bg-mossSoft text-moss">
+              ฤาษีดัดตนพื้นฐาน ๑๕ ท่า
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-600 font-medium mt-0.5">
+            กรมการแพทย์แผนไทยและการแพทย์ทางเลือก
+          </p>
+        </div>
+      </div>
+
+      <!-- Top Right Controls: Font Size Switcher + Thai Spa Music -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="inline-flex items-center bg-cream p-1 rounded-xl border border-stone-300" role="group" aria-label="ขนาดตัวอักษร">
+          <button onclick="setFontSize('normal')" data-sz="normal" class="sz-btn px-2.5 py-1.5 rounded-lg text-xs font-heading font-bold text-stone-700 hover:bg-white transition">
+            ปกติ
+          </button>
+          <button onclick="setFontSize('large')" data-sz="large" class="sz-btn px-2.5 py-1.5 rounded-lg text-xs font-heading font-bold bg-moss text-white shadow-2xs transition">
+            ใหญ่
+          </button>
+          <button onclick="setFontSize('xlarge')" data-sz="xlarge" class="sz-btn px-2.5 py-1.5 rounded-lg text-xs font-heading font-bold text-stone-700 hover:bg-white transition">
+            ใหญ่พิเศษ
+          </button>
+        </div>
+
+        <button
+          id="btnMusicToggle"
+          onclick="toggleMusic()"
+          class="px-3.5 py-2 rounded-xl bg-turmericSoft hover:bg-amber-200/80 border border-amber-300 text-amber-950 active:scale-95 transition text-xs sm:text-sm font-heading font-bold flex items-center gap-1.5"
+        >
+          <span>🎵</span>
+          <span id="musicLabel">ดนตรีไทย: ปิด</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Thai Traditional Ensemble Mixer Bar -->
+    <div id="musicMixerBar" class="hidden bg-turmericSoft/90 border-t border-amber-200 px-3 sm:px-6 py-2">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="font-heading font-bold text-amber-950">🎶 วงดนตรีไทยผ่อนคลาย:</span>
+          <select
+            id="songSelect"
+            onchange="selectSong(this.value)"
+            class="rounded-xl border border-amber-300 bg-white px-3 py-1 text-amber-950 font-semibold focus:outline-none focus:ring-2 focus:ring-turmeric"
+          >
+            <option value="lao_duang_duen">ลาวดวงเดือน (นุ่มนวล สบายใจ)</option>
+            <option value="kangkaw_kin_kluay">ค้างคาวกินกล้วย (สดใส กระปรี้กระเปร่า)</option>
+            <option value="meditation_bell">ระฆังสมาธิ &amp; เสียงธรรมชาติ</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <label class="flex items-center gap-1.5 text-amber-950 font-semibold cursor-pointer">
+            <input type="checkbox" id="natureCheck" checked onchange="toggleNature(this.checked)" class="w-4 h-4 rounded text-turmeric" />
+            <span>เสียงธรรมชาติ</span>
+          </label>
+          <div class="flex items-center gap-1.5">
+            <span>🔊</span>
+            <input
+              type="range"
+              id="musicVolume"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.4"
+              oninput="setMusicVolume(this.value)"
+              class="w-20 accent-turmeric cursor-pointer"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-4 space-y-4">
+
+    <!-- ==================== THAI VOICE NARRATION BAR ==================== -->
+    <section class="rounded-3xl bg-white border border-stone-200/90 p-3.5 sm:p-4 shadow-2xs">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnSpeakPose"
+            onclick="toggleSpeakWholePose()"
+            class="px-4 sm:px-5 py-3 rounded-2xl bg-turmeric hover:bg-turmericDark active:scale-95 text-white font-heading font-bold text-sm sm:text-base shadow-2xs transition flex items-center gap-2"
+          >
+            <span id="speakPoseIcon" class="text-lg">🔊</span>
+            <span id="speakPoseText">ฟังเสียงบรรยายท่านี้</span>
+          </button>
+
+          <button
+            id="btnSpeakStep"
+            onclick="speakStepByStep()"
+            class="px-4 py-3 rounded-2xl bg-mossSoft hover:bg-emerald-200/70 border border-moss/25 text-mossDark active:scale-95 font-heading font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
+          >
+            <span>🗣️</span>
+            <span id="speakStepText">อ่านทีละขั้นตอน</span>
+          </button>
+
+          <button
+            id="btnStopSpeech"
+            onclick="stopSpeech()"
+            class="hidden px-3.5 py-3 rounded-2xl bg-rose-100 hover:bg-rose-200 border border-rose-300 text-rose-900 font-heading font-bold text-xs sm:text-sm transition"
+          >
+            ⏹️ หยุดพูด
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-2 lg:pt-0 border-t lg:border-t-0 border-stone-200">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-heading font-bold text-stone-600">ความเร็วเสียง:</span>
+            <div class="inline-flex bg-cream p-0.5 rounded-xl border border-stone-300">
+              <button onclick="setRate(0.8)" data-rt="0.8" class="rt-btn px-2.5 py-1 rounded-lg text-xs font-heading font-bold text-stone-700">ช้า</button>
+              <button onclick="setRate(0.95)" data-rt="0.95" class="rt-btn px-2.5 py-1 rounded-lg text-xs font-heading font-bold bg-moss text-white">ปกติ</button>
+              <button onclick="setRate(1.12)" data-rt="1.12" class="rt-btn px-2.5 py-1 rounded-lg text-xs font-heading font-bold text-stone-700">เร็ว</button>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-2 cursor-pointer bg-cream border border-stone-300 px-3 py-1.5 rounded-xl select-none">
+            <input
+              type="checkbox"
+              id="autoReadSwitch"
+              onchange="toggleAutoRead(this.checked)"
+              class="w-4 h-4 accent-moss rounded cursor-pointer"
+            />
+            <span class="text-xs sm:text-sm font-heading font-bold text-ink">
+              อ่านอัตโนมัติเมื่อเปลี่ยนท่า
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Live Spoken Caption Bar -->
+      <div class="mt-2.5 rounded-2xl bg-cream border border-stone-200/80 px-3.5 py-2 flex items-center justify-between gap-2 text-xs sm:text-sm text-stone-700">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="speechIndicator" class="w-2.5 h-2.5 rounded-full bg-stone-400 shrink-0"></span>
+          <p id="speechCaption" class="truncate font-medium">
+            กด <strong>"ฟังเสียงบรรยายท่านี้"</strong> เพื่อฟังคำแนะนำท่าเตรียม ขั้นตอน และประโยชน์ภาษาไทย
+          </p>
+        </div>
+        <span id="voiceLangStatus" class="text-[11px] font-heading font-semibold text-moss shrink-0">
+          th-TH
+        </span>
+      </div>
+    </section>
+
+    <!-- ==================== TOP NAVIGATION TABS & PROGRESS ==================== -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-white p-1.5 rounded-2xl border border-stone-200/90 shadow-2xs" role="tablist">
+        <button onclick="switchTab('flashcard')" data-tab="flashcard" class="nav-tab shrink-0 px-3.5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition flex items-center gap-1.5 bg-moss text-white shadow-2xs">
+          <span>🎴</span><span>ท่าฝึก (บัตรคำ)</span>
+        </button>
+        <button onclick="switchTab('random')" data-tab="random" class="nav-tab shrink-0 px-3.5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition flex items-center gap-1.5 text-stone-700 hover:bg-stone-100">
+          <span>🎲</span><span>โหมดสุ่ม</span>
+        </button>
+        <button onclick="switchTab('grid')" data-tab="grid" class="nav-tab shrink-0 px-3.5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition flex items-center gap-1.5 text-stone-700 hover:bg-stone-100">
+          <span>🗂️</span><span>รวม ๑๕ ท่า</span>
+        </button>
+        <button onclick="switchTab('sensib')" data-tab="sensib" class="nav-tab shrink-0 px-3.5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition flex items-center gap-1.5 text-stone-700 hover:bg-stone-100">
+          <span>🌿</span><span>เส้นประธานสิบ</span>
+        </button>
+        <button onclick="switchTab('qr')" data-tab="qr" class="nav-tab shrink-0 px-3.5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition flex items-center gap-1.5 text-stone-700 hover:bg-stone-100">
+          <span>📱</span><span>QR แชร์</span>
+        </button>
+      </nav>
+
+      <!-- Progress Pill -->
+      <div class="flex items-center justify-between lg:justify-end gap-3 bg-white border border-stone-200/90 rounded-2xl px-4 py-2 shadow-2xs">
+        <div class="flex items-center gap-2">
+          <span class="text-lg">🏅</span>
+          <div>
+            <p class="text-[11px] text-stone-500 font-semibold leading-none">ความก้าวหน้า</p>
+            <p class="font-heading font-bold text-xs sm:text-sm text-mossDark mt-0.5">
+              สำเร็จแล้ว <span id="progressNum">0</span> / 15 ท่า
+            </p>
+          </div>
+        </div>
+        <div class="w-24 sm:w-28 h-2.5 bg-stone-200 rounded-full overflow-hidden">
+          <div id="progressFill" class="h-full bg-moss rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <button
+          onclick="resetProgress()"
+          class="text-xs text-stone-500 hover:text-terracotta font-heading font-bold px-2 py-1 rounded-lg hover:bg-rose-50 transition"
+        >
+          รีเซ็ต
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: ท่าฝึก (บัตรคำ) — 3D FLASHCARD + 15s x 3 ROUNDS TIMER          -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-flashcard" class="space-y-4">
+
+      <!-- Active Random Workout Queue Banner -->
+      <div id="workoutQueueBanner" class="hidden rounded-2xl bg-turmericSoft border border-amber-300 p-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-turmeric text-white font-heading font-bold flex items-center justify-center shrink-0">🎲</span>
+          <div>
+            <p class="font-heading font-bold text-sm text-amber-950">
+              ชุดสุ่มออกกำลังกาย: ลำดับที่ <span id="qStepNum">1</span> / <span id="qTotalNum">5</span>
+            </p>
+            <p id="qSequenceText" class="text-xs text-amber-900 font-semibold mt-0.5"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="advanceQueue()" class="px-3.5 py-2 rounded-xl bg-moss hover:bg-mossDark text-white font-heading font-bold text-xs sm:text-sm transition">
+            ท่าถัดไปในชุด →
+          </button>
+          <button onclick="exitQueue()" class="px-2.5 py-2 rounded-xl bg-white border border-amber-300 text-stone-700 font-heading font-bold text-xs">
+            ออก ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- 1-15 Selector Strip + Quick Random Spin Button -->
+      <div class="bg-white rounded-2xl border border-stone-200/90 p-3 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="flex-1 overflow-hidden">
+          <div class="flex items-center justify-between px-1 mb-1">
+            <span class="text-xs font-heading font-bold text-stone-600">เลือกท่าฝึก (1 – 15):</span>
+            <span id="currentPostureTag" class="text-xs font-heading font-bold text-moss">🧘 ท่านั่งขัดสมาธิ</span>
+          </div>
+          <div id="posePillStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 px-0.5"></div>
+        </div>
+
+        <button
+          id="btnQuickSpin"
+          onclick="quickSpinPose()"
+          class="shrink-0 px-4 py-3 rounded-2xl bg-turmeric hover:bg-turmericDark active:scale-95 text-white font-heading font-bold text-xs sm:text-sm shadow-2xs flex items-center justify-center gap-1.5 transition"
+        >
+          <span>🎲</span>
+          <span>สุ่ม ๑ ท่า</span>
+        </button>
+      </div>
+
+      <!-- 3D Flippable Flashcard -->
+      <div class="flashcard-stage">
+        <div id="flashcardInner" class="flashcard-inner">
+
+          <!-- ==================== FRONT FACE ==================== -->
+          <div class="flashcard-face rounded-3xl border border-stone-200/90 bg-white shadow-xs overflow-hidden">
+            <div id="cardFrontHeader" class="px-4 sm:px-7 py-4 bg-mossSoft/80 border-b border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="cardNumberBadge" class="px-4 py-1.5 rounded-full bg-moss text-white font-heading font-bold text-sm sm:text-base">
+                  ท่าที่ ๑ / ๑๕
+                </span>
+                <span id="cardPostureBadge" class="px-3.5 py-1.5 rounded-full bg-white border border-stone-300 text-mossDark font-heading font-bold text-xs sm:text-sm">
+                  🧘 ท่านั่งขัดสมาธิ
+                </span>
+                <span id="cardCompletedPill" class="hidden px-3.5 py-1.5 rounded-full bg-emerald-700 text-white font-heading font-bold text-xs sm:text-sm">
+                  ✓ ฝึกท่านี้สำเร็จ
+                </span>
+              </div>
+
+              <button
+                onclick="flipFlashcard()"
+                class="px-4 py-2.5 rounded-xl bg-white hover:bg-stone-50 active:scale-95 border border-stone-300 text-ink font-heading font-bold text-xs sm:text-sm shadow-2xs transition"
+              >
+                พลิกดูวิธีทำทั้งหมด ↻
+              </button>
+            </div>
+
+            <div class="p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+              <div class="lg:col-span-7 space-y-4">
+                <div id="frontInfoBox" class="rounded-2xl p-2 -m-2 transition">
+                  <h2 id="cardTitle" class="font-heading font-extrabold text-xl sm:text-2xl md:text-3xl text-ink leading-snug">
+                    ท่าที่ ๑ นวดบริเวณกล้ามเนื้อใบหน้า ๗ ท่า
+                  </h2>
+                  <p id="cardSummary" class="mt-1.5 text-sm sm:text-base text-stone-700 font-medium leading-relaxed">
+                    นวดถนอมสายตาและผ่อนคลายกล้ามเนื้อใบหน้า ลดอาการปวดศีรษะ ตาพร่ามัว และช่วยให้เลือดลมใบหน้าไหลเวียนดี
+                  </p>
+                </div>
+
+                <div class="pose-art rounded-2xl bg-cream border border-stone-200/90 p-4 flex flex-col items-center justify-center min-h-[195px] sm:min-h-[220px]">
+                  <div id="poseIllustrationMount" class="w-full flex items-center justify-center"></div>
+                  <p id="cardVisualCaption" class="mt-2 text-xs sm:text-sm text-center font-semibold text-stone-700 bg-white px-4 py-1.5 rounded-full border border-stone-300">
+                    นั่งขัดสมาธิตัวตรง นวดไล่ตามจุดบนใบหน้า 7 ท่าย่อย
+                  </p>
+                </div>
+
+                <div id="frontStepPreviewCard" class="rounded-2xl bg-mossSoft/70 border border-emerald-200 p-4 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-heading font-bold text-sm sm:text-base text-mossDark">
+                      📖 ท่าเตรียมและขั้นตอนการฝึก
+                    </span>
+                    <button
+                      onclick="speakPrepAndSteps()"
+                      class="px-3 py-1 rounded-xl bg-white hover:bg-amber-50 border border-emerald-300 text-mossDark font-heading font-bold text-xs shrink-0"
+                    >
+                      🔊 อ่านวิธีทำ
+                    </button>
+                  </div>
+                  <p id="frontPrepText" class="text-sm sm:text-base text-ink font-medium">
+                    <strong>ท่าเตรียม:</strong> นั่งขัดสมาธิ ลำตัวตั้งตรง ผ่อนคลายบ่าและไหล่
+                  </p>
+                  <p id="frontStepText" class="text-sm sm:text-base text-mossDark font-semibold bg-white/90 rounded-xl px-3.5 py-2 border border-emerald-200">
+                    <strong>ขั้นตอนที่ ๑:</strong> เสยผม: ใช้ปลายนิ้วทั้งสองข้างกดไรผมหน้าผากแล้วเสยขึ้นไปจนถึงท้ายทอย
+                  </p>
+                </div>
+
+                <div id="frontPrecautionBox" class="hidden rounded-2xl bg-rose-50 border border-rose-300 px-4 py-3 text-sm sm:text-base text-rose-950 font-semibold flex items-start gap-2.5">
+                  <span class="text-xl shrink-0">⚠️</span>
+                  <span id="frontPrecautionText"></span>
+                </div>
+              </div>
+
+              <!-- Right 5 Cols: 15-Second × 3 Rounds Guided Breathing Timer -->
+              <div class="lg:col-span-5 bg-cream rounded-3xl border border-stone-200/90 p-5 flex flex-col items-center text-center">
+                <div class="flex items-center justify-between w-full mb-2">
+                  <span id="roundBadgeText" class="px-3.5 py-1 rounded-full bg-moss text-white font-heading font-bold text-sm">
+                    รอบที่ ๑ / ๓
+                  </span>
+                  <span class="text-xs font-heading font-bold px-3 py-1 rounded-full bg-turmericSoft text-amber-950 border border-amber-300">
+                    ๑๕ วิ × ๓ รอบ
+                  </span>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 my-1">
+                  <span id="roundInd1" class="w-10 h-2.5 rounded-full bg-turmeric transition-all"></span>
+                  <span id="roundInd2" class="w-10 h-2.5 rounded-full bg-stone-300 transition-all"></span>
+                  <span id="roundInd3" class="w-10 h-2.5 rounded-full bg-stone-300 transition-all"></span>
+                </div>
+
+                <div class="relative w-44 h-44 sm:w-48 sm:h-48 my-2 flex items-center justify-center">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 160 160">
+                    <circle cx="80" cy="80" r="68" fill="none" stroke="#E5E7EB" stroke-width="11" />
+                    <circle
+                      id="timerProgressRing"
+                      cx="80"
+                      cy="80"
+                      r="68"
+                      fill="none"
+                      stroke="#2A5C4B"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                      stroke-dasharray="427.25"
+                      stroke-dashoffset="0"
+                      class="transition-all duration-300"
+                    />
+                  </svg>
+
+                  <div
+                    id="breathingOrb"
+                    class="absolute w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-mossSoft border-2 border-emerald-400 flex flex-col items-center justify-center p-2 transition-transform duration-1000 ease-in-out"
+                  >
+                    <span id="breathStageTitle" class="text-xs sm:text-sm font-heading font-bold text-mossDark leading-tight">
+                      พร้อมรอบที่ ๑
+                    </span>
+                    <span id="timerSecondsDisplay" class="font-heading font-extrabold text-3xl sm:text-4xl text-ink my-0.5">
+                      15
+                    </span>
+                    <span id="breathStageSub" class="text-xs text-moss font-bold">
+                      วินาที (5-5-5 วิ)
+                    </span>
+                  </div>
+                </div>
+
+                <div id="breathCueBanner" class="w-full rounded-2xl bg-white border border-stone-300 px-3.5 py-2.5 mb-3 text-xs sm:text-sm text-ink font-medium">
+                  จังหวะหายใจต่อรอบ: <strong>สูดเข้า 5 วิ → กลั้น 5 วิ → ผ่อนออก 5 วิ</strong>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 w-full">
+                  <button
+                    id="btnTimerStartStop"
+                    onclick="toggleTimer()"
+                    class="col-span-2 py-3.5 px-4 rounded-2xl bg-moss hover:bg-mossDark active:scale-[0.99] text-white font-heading font-bold text-sm sm:text-base shadow-2xs transition flex items-center justify-center gap-2"
+                  >
+                    <span id="timerBtnIcon">▶️</span>
+                    <span id="timerBtnText">เริ่มฝึก ๓ รอบ (๑๕ วิ/รอบ)</span>
+                  </button>
+
+                  <button
+                    onclick="resetTimer()"
+                    class="py-2.5 px-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-ink font-heading font-bold text-xs sm:text-sm transition"
+                  >
+                    ↺ เริ่มรอบ ๑
+                  </button>
+
+                  <button
+                    onclick="skipToNextRound()"
+                    class="py-2.5 px-2 rounded-xl bg-white hover:bg-stone-100 border border-stone-300 text-ink font-heading font-bold text-xs sm:text-sm transition"
+                  >
+                    ⏭️ ข้ามรอบ
+                  </button>
+
+                  <button
+                    id="btnCompleteFront"
+                    onclick="toggleCompletedPose()"
+                    class="col-span-2 py-3 px-3 rounded-xl bg-turmericSoft hover:bg-amber-200/80 border border-amber-300 text-amber-950 font-heading font-bold text-xs sm:text-sm transition"
+                  >
+                    ฝึกท่านี้สำเร็จ ✓
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== BACK FACE (FULL DETAILS) ==================== -->
+          <div class="flashcard-face flashcard-back absolute inset-0 rounded-3xl border border-stone-300 bg-white shadow-md overflow-y-auto flex flex-col justify-between">
+            <div>
+              <div class="sticky top-0 z-10 px-4 sm:px-7 py-3.5 bg-moss text-white flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="backBadgeNum" class="px-3 py-0.5 rounded-full bg-white/20 font-heading font-bold text-xs sm:text-sm shrink-0">
+                    ท่าที่ ๑ / ๑๕
+                  </span>
+                  <h3 id="backHeading" class="font-heading font-bold text-base sm:text-xl truncate">
+                    ท่าที่ ๑ นวดบริเวณกล้ามเนื้อใบหน้า ๗ ท่า
+                  </h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    onclick="toggleSpeakWholePose()"
+                    class="px-3 py-1.5 rounded-xl bg-turmeric text-white font-heading font-bold text-xs sm:text-sm"
+                  >
+                    🔊 ฟังเสียง
+                  </button>
+                  <button
+                    onclick="flipFlashcard()"
+                    class="px-3.5 py-1.5 rounded-xl bg-white text-mossDark hover:bg-stone-100 font-heading font-bold text-xs sm:text-sm"
+                  >
+                    กลับด้านหน้า ↺
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-4 sm:p-7 space-y-4">
+                <div id="backPrepBlock" class="rounded-2xl bg-turmericSoft/90 border border-amber-200 p-4">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <h4 class="font-heading font-bold text-base sm:text-lg text-amber-950">🧘‍♂️ ท่าเตรียม</h4>
+                    <button
+                      onclick="speakPart('prep')"
+                      class="px-3 py-1 rounded-xl bg-white border border-amber-300 text-amber-950 font-heading font-bold text-xs"
+                    >
+                      🔊 ฟังท่าเตรียม
+                    </button>
+                  </div>
+                  <p id="backPrepDetail" class="text-sm sm:text-base text-ink font-medium leading-relaxed"></p>
+                </div>
+
+                <div id="backStepsBlock" class="rounded-2xl bg-mossSoft/80 border border-emerald-200 p-4">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <h4 class="font-heading font-bold text-base sm:text-lg text-mossDark">📋 ท่าบริหารทีละขั้นตอน</h4>
+                    <button
+                      onclick="speakPart('steps')"
+                      class="px-3 py-1 rounded-xl bg-white border border-emerald-300 text-mossDark font-heading font-bold text-xs"
+                    >
+                      🔊 ฟังทุกขั้นตอน
+                    </button>
+                  </div>
+                  <ol id="backStepsList" class="space-y-2.5 text-sm sm:text-base text-ink font-medium"></ol>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div id="backBenefitsBlock" class="rounded-2xl bg-teal-50/90 border border-teal-200 p-4">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <h4 class="font-heading font-bold text-sm sm:text-base text-teal-950">✨ ประโยชน์</h4>
+                      <button
+                        onclick="speakPart('benefits')"
+                        class="px-2.5 py-0.5 rounded-lg bg-white border border-teal-300 text-teal-950 font-heading font-bold text-xs"
+                      >
+                        🔊 ฟัง
+                      </button>
+                    </div>
+                    <p id="backBenefitsDetail" class="text-sm sm:text-base text-ink leading-relaxed"></p>
+                  </div>
+
+                  <div class="rounded-2xl bg-purple-50/90 border border-purple-200 p-4">
+                    <h4 class="font-heading font-bold text-sm sm:text-base text-purple-950 mb-1">🌿 เส้นประธานสิบที่เกี่ยวข้อง</h4>
+                    <p id="backSenSibDetail" class="text-sm sm:text-base text-ink leading-relaxed"></p>
+                  </div>
+                </div>
+
+                <div id="backPrecautionBlock" class="hidden rounded-2xl bg-rose-50 border border-rose-300 p-4 text-sm sm:text-base text-rose-950 font-semibold">
+                  <strong class="font-heading">⚠️ ข้อควรระวัง:</strong>
+                  <span id="backPrecautionDetail"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 sm:px-7 py-3 bg-stone-50 border-t border-stone-200 flex items-center justify-between gap-2">
+              <button
+                onclick="flipFlashcard()"
+                class="px-4 py-2.5 rounded-xl bg-white border border-stone-300 font-heading font-bold text-xs sm:text-sm text-ink hover:bg-stone-100"
+              >
+                ← กลับไปจับเวลา
+              </button>
+              <button
+                id="btnCompleteBack"
+                onclick="toggleCompletedPose()"
+                class="px-4 py-2.5 rounded-xl bg-moss hover:bg-mossDark text-white font-heading font-bold text-xs sm:text-sm"
+              >
+                ฝึกท่านี้สำเร็จ ✓
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Previous / Next Controls -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <button
+          onclick="goPrevPose()"
+          class="flex-1 sm:flex-none sm:min-w-[175px] py-3.5 px-5 rounded-2xl bg-white hover:bg-stone-50 active:scale-[0.99] border border-stone-300 text-ink font-heading font-bold text-sm sm:text-base shadow-2xs flex items-center justify-center gap-2 transition"
+        >
+          <span>←</span>
+          <span>ท่าก่อนหน้า</span>
+        </button>
+
+        <button
+          onclick="goNextPose()"
+          class="flex-1 sm:flex-none sm:min-w-[175px] py-3.5 px-5 rounded-2xl bg-moss hover:bg-mossDark active:scale-[0.99] text-white font-heading font-bold text-sm sm:text-base shadow-2xs flex items-center justify-center gap-2 transition"
+        >
+          <span>ท่าถัดไป</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: โหมดสุ่ม (RANDOM WORKOUT MODE)                                  -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-random" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-2xs flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-turmericSoft border border-amber-300 text-2xl flex items-center justify-center shrink-0">
+          🎲
+        </div>
+        <div>
+          <h2 class="font-heading font-bold text-lg sm:text-2xl text-ink">
+            โหมดสุ่มท่าออกกำลังกาย
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+            เลือกท่าไม่ถูก ให้ระบบสุ่มจัดให้ ฝึกแต่ละท่ารอบละ 15 วินาที × 3 รอบ
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white rounded-3xl border border-amber-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-turmericSoft text-amber-950 font-heading font-bold text-xs">
+              สุ่ม ๑ ท่า
+            </span>
+            <h3 class="font-heading font-bold text-lg text-ink">
+              สุ่มท้าทายทีละ ๑ ท่า
+            </h3>
+
+            <div id="singleRandomBox" class="rounded-2xl bg-cream border border-stone-200 p-4 text-center space-y-2 min-h-[215px] flex flex-col items-center justify-center">
+              <div id="singleRandomSvg" class="h-32 w-full flex items-center justify-center"></div>
+              <span id="singleRandomNum" class="px-3 py-0.5 rounded-full bg-moss text-white font-heading font-bold text-xs">
+                ท่าที่ ๑
+              </span>
+              <h4 id="singleRandomName" class="font-heading font-bold text-base text-ink">
+                ท่าที่ ๑ นวดบริเวณกล้ามเนื้อใบหน้า ๗ ท่า
+              </h4>
+              <p id="singleRandomMeta" class="text-xs text-stone-600 font-medium">
+                🧘 ท่านั่งขัดสมาธิ
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button
+              onclick="spinSingleRandom()"
+              class="w-full py-3.5 px-4 rounded-2xl bg-turmeric hover:bg-turmericDark active:scale-[0.99] text-white font-heading font-bold text-sm sm:text-base transition flex items-center justify-center gap-2"
+            >
+              <span>🎲</span>
+              <span>สุ่ม ๑ ท่า</span>
+            </button>
+            <button
+              onclick="practiceSingleRandom()"
+              class="w-full py-3 px-4 rounded-2xl bg-moss hover:bg-mossDark text-white font-heading font-bold text-sm transition"
+            >
+              เริ่มฝึกท่านี้ทันที →
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-emerald-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between space-y-4">
+          <div class="space-y-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-mossSoft text-mossDark font-heading font-bold text-xs mb-1.5">
+                จัดชุดฝึกต่อเนื่อง
+              </span>
+              <h3 class="font-heading font-bold text-lg text-ink">
+                สุ่มจัดชุดออกกำลังกายอัตโนมัติ (3 / 5 / 7 ท่า)
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-cream p-3.5 rounded-2xl border border-stone-200">
+              <div>
+                <label class="block text-xs font-heading font-bold text-stone-700 mb-1.5">
+                  จำนวนท่าในชุด:
+                </label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button onclick="setWorkoutCount(3)" data-cnt="3" class="cnt-btn py-2 rounded-xl font-heading font-bold text-xs sm:text-sm bg-white border border-stone-300 text-stone-700">
+                    3 ท่า
+                  </button>
+                  <button onclick="setWorkoutCount(5)" data-cnt="5" class="cnt-btn py-2 rounded-xl font-heading font-bold text-xs sm:text-sm bg-moss text-white border border-moss">
+                    5 ท่า
+                  </button>
+                  <button onclick="setWorkoutCount(7)" data-cnt="7" class="cnt-btn py-2 rounded-xl font-heading font-bold text-xs sm:text-sm bg-white border border-stone-300 text-stone-700">
+                    7 ท่า
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-heading font-bold text-stone-700 mb-1.5">
+                  เน้นส่วนของร่างกาย:
+                </label>
+                <select
+                  id="focusFilterSelect"
+                  onchange="generateWorkoutSet()"
+                  class="w-full py-2 px-3 rounded-xl border border-stone-300 bg-white font-heading font-bold text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-moss"
+                >
+                  <option value="all">รวมทุกส่วน</option>
+                  <option value="sitting">เฉพาะท่านั่ง</option>
+                  <option value="upper">คอ บ่า ไหล่ แขน</option>
+                  <option value="lower">เอว หลัง ขา</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-heading font-bold text-stone-600">ท่าที่สุ่มได้ (ไม่ซ้ำกัน):</span>
+                <button onclick="generateWorkoutSet()" class="text-xs font-heading font-bold text-turmeric hover:text-turmericDark">
+                  🔄 สุ่มชุดใหม่
+                </button>
+              </div>
+              <div id="workoutSetList" class="space-y-2 max-h-[275px] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <button
+            onclick="startSequentialWorkout()"
+            class="w-full py-3.5 px-5 rounded-2xl bg-moss hover:bg-mossDark active:scale-[0.99] text-white font-heading font-bold text-sm sm:text-base transition flex items-center justify-center gap-2"
+          >
+            <span>▶️</span>
+            <span>เริ่มฝึกชุดนี้ต่อเนื่อง</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: รวม ๑๕ ท่า (ALL 15 POSES GRID)                                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-grid" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-2xs space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-heading font-bold text-lg sm:text-2xl text-ink">
+              รวมท่าฤาษีดัดตนพื้นฐาน ๑๕ ท่า
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+              แตะการ์ดท่าเพื่อเปิดบัตรคำฝึกจับเวลา หรือกดปุ่มฟังเสียงเพื่อฟังคำบรรยาย
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="filterAllGrid('all')" data-ag="all" class="ag-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-bold bg-moss text-white">
+              ทั้งหมด (15)
+            </button>
+            <button onclick="filterAllGrid('นั่ง')" data-ag="นั่ง" class="ag-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">
+              🧘 ท่านั่ง (8)
+            </button>
+            <button onclick="filterAllGrid('ยืน')" data-ag="ยืน" class="ag-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">
+              🧍 ท่ายืน (4)
+            </button>
+            <button onclick="filterAllGrid('นอน')" data-ag="นอน" class="ag-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">
+              🛌 ท่านอน (3)
+            </button>
+          </div>
+        </div>
+
+        <div class="relative max-w-md">
+          <input
+            type="text"
+            id="allGridSearch"
+            oninput="renderAllGrid()"
+            placeholder="ค้นหาชื่อท่า หรืออาการ เช่น ไหล่, เข่า, ใบหน้า, ตะคริว..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-stone-300 bg-cream focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-moss"
+          />
+          <span class="absolute left-3.5 top-2.5 text-stone-400">🔍</span>
+        </div>
+      </div>
+
+      <div id="allGridMount" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: เส้นประธานสิบ (COMPLETE 10 SEN SIB LINES)                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-sensib" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl border border-stone-200/90 p-5 sm:p-6 shadow-2xs space-y-3">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-mossSoft text-mossDark font-heading font-bold text-xs mb-1.5">
+            แพทย์แผนไทย
+          </span>
+          <h2 class="font-heading font-bold text-lg sm:text-2xl text-ink">
+            เส้นประธานสิบทั้ง ๑๐ เส้น
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            แนวทางเดินของลมที่มีจุดเริ่มต้นบริเวณรอบสะดือ แผ่กระจายไปทั่วร่างกาย สามารถกดฟังเสียงอ่านหรือเลือกท่าฝึกที่เกี่ยวข้องได้ทันที
+          </p>
+        </div>
+
+        <div class="relative max-w-md">
+          <input
+            type="text"
+            id="senSibSearch"
+            oninput="renderSenSibList()"
+            placeholder="ค้นหาชื่อเส้น หรืออาการ เช่น สุมนา, อิทา, ปวดศีรษะ, ขา..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-stone-300 bg-cream focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-moss"
+          />
+          <span class="absolute left-3.5 top-2.5 text-stone-400">🔍</span>
+        </div>
+      </div>
+
+      <div id="senSibMount" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: QR แชร์                                                        -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-qr" class="hidden">
+      <div class="max-w-xl mx-auto bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-2xs text-center space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-mossSoft text-moss text-2xl flex items-center justify-center">
+          📱
+        </div>
+
+        <div>
+          <h2 class="font-heading font-bold text-xl sm:text-2xl text-ink">
+            สแกน QR แชร์หน้าฝึกฤาษีดัดตน ๑๕ ท่า
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-600 mt-1">
+            สแกนด้วยกล้องมือถือหรือแท็บเล็ตเพื่อเปิดหน้าฝึกได้ทันที หรือใส่ลิงก์หน้าเว็บที่ต้องการแชร์
+          </p>
+        </div>
+
+        <div class="inline-block p-4 bg-white rounded-3xl border-2 border-emerald-200 shadow-2xs">
+          <div id="qrCanvasSvg" class="w-44 h-44 flex items-center justify-center"></div>
+        </div>
+
+        <div class="max-w-md mx-auto space-y-2 text-left">
+          <label class="block text-xs font-heading font-bold text-stone-700">
+            ลิงก์หน้าเว็บสำหรับสร้าง QR Code:
+          </label>
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="qrLinkInput"
+              oninput="renderQrSvg(this.value)"
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-cream text-xs sm:text-sm text-ink focus:outline-none focus:ring-2 focus:ring-moss"
+            />
+            <button
+              onclick="copyShareLink()"
+              class="px-4 py-2.5 rounded-xl bg-moss hover:bg-mossDark text-white font-heading font-bold text-xs sm:text-sm shrink-0 transition"
+            >
+              คัดลอกลิงก์
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Notification Toast -->
+  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="bg-ink/95 text-white px-4 py-2.5 rounded-2xl shadow-lg font-heading text-xs sm:text-sm flex items-center gap-2">
+      <span id="toastSymbol">✨</span>
+      <span id="toastContent">เรียบร้อย</span>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================================
+       1. ALL 15 OFFICIAL POSES
+       ============================================================================ */
+    const POSES_DATA = [
+      {
+        id: 1,
+        thaiNum: "๑",
+        name: "นวดบริเวณกล้ามเนื้อใบหน้า ๗ ท่า",
+        spokenTitle: "ท่าที่ ๑ นวดบริเวณกล้ามเนื้อใบหน้า ๗ ท่า",
+        posture: "นั่ง",
+        postureLabel: "🧘 ท่านั่งขัดสมาธิ",
+        groups: ["upper"],
+        senSib: ["สุมนา", "อิทา", "ปิงคลา"],
+        bannerTone: "bg-emerald-50",
+        strokeColor: "#2A5C4B",
+        summary: "นวดถนอมสายตาและผ่อนคลายกล้ามเนื้อใบหน้า ผ่าน ๗ ท่าย่อย: เสยผม ทาแป้ง เช็ดปาก เช็ดคาง กดใต้คาง ถูหน้าหูและหลังหู และตบท้ายทอย",
+        caption: "นั่งขัดสมาธิตัวตรง นวดไล่ตามจุดบนใบหน้า 7 ท่าย่อย",
+        prep: "นั่งขัดสมาธิ ลำตัวตั้งตรง ผ่อนคลายบ่าและไหล่ ทำใจให้สบาย",
+        steps: [
+          "เสยผม: ใช้ปลายนิ้วทั้งสองข้างกดไรผมหน้าผาก แล้วเสยขึ้นไปจนถึงท้ายทอย",
+          "ทาแป้ง: ใช้ฝ่ามือทั้งสองข้างลูบจากกึ่งกลางหน้าผากออกไปทางขมับและแก้มเบาๆ",
+          "เช็ดปาก: ใช้หลังมือทั้งสองข้างสลับกันเช็ดจากมุมปากข้างหนึ่งไปอีกข้างหนึ่ง",
+          "เช็ดคาง: ใช้หลังมือทั้งสองข้างสลับกันลูบเช็ดบริเวณใต้คางไปทางกกหู",
+          "กดใต้คาง: ใช้นิ้วหัวแม่มือทั้งสองข้างกดนวดเบาๆ ใต้คางจากกึ่งกลางออกไปทางมุมขากรรไกร",
+          "ถูหน้าหูและหลังหู: ใช้นิ้วชี้และนิ้วกลางคีบใบหูแล้วถูขึ้นลงบริเวณหน้าหูและหลังหู",
+          "ตบท้ายทอย: ใช้ฝ่ามือทั้งสองข้างปิดใบหู แล้วใช้นิ้วกลางทั้งสองข้างดีดหรือตบเบาๆ บริเวณท้ายทอย"
+        ],
+        benefits: "ถนอมสายตา ผ่อนคลายกล้ามเนื้อใบหน้า บรรเทาอาการปวดศีรษะ ตาพร่ามัว และช่วยให้เลือดลมบริเวณใบหน้าไหลเวียนดี",
+        precaution: ""
+      },
+      {
+        id: 2,
+        thaiNum: "๒",
+        name: "แก้ลมข้อมือ และแก้ลมในลำลึงค์",
+        spokenTitle: "ท่าที่ ๒ แก้ลมข้อมือ และแก้ลมในลำลึงค์",
+        posture: "นั่ง",
+        postureLabel: "🧘 ท่านั่งขัดสมาธิ",
+        groups: ["upper"],
+        senSib: ["สุมนา", "กาละทารี", "สิขิณี", "สุขุมัง"],
+        bannerTone: "bg-amber-50",
+        strokeColor: "#AD6B1B",
+        summary: "บริหารข้อมือและปลายนิ้ว ลดอาการปวดตึงข้อมือ นิ้วล็อก พร้อมบริหารกล้ามเนื้ออุ้งเชิงกราน",
+        caption: "นั่งขัดสมาธิ พนมมือท่าเทพพนมห่างอก ดันมือต้านแรงสลับซ้าย-ขวา",
+        prep: "นั่งขัดสมาธิ พนมมือท่าเทพพนมให้อยู่กึ่งกลางหน้าอก ห่างจากอกเล็กน้อย แขนท่อนล่างตั้งฉากกับพื้น",
+        steps: [
+          "สูดลมหายใจเข้าลึกๆ พร้อมใช้มือซ้ายดันมือขวาให้เอียงไปทางขวา โดยมือขวาออกแรงต้านไว้และดัดปลายนิ้วมือ",
+          "กลั้นลมหายใจไว้สักครู่ แขม่วท้องและขมิบก้น",
+          "ค่อยๆ ผ่อนลมหายใจออกช้าๆ พร้อมลดมือกลับมาอยู่ในท่าพนมมือตรงกลางหน้าอก",
+          "ทำสลับข้าง โดยใช้มือขวาดันมือซ้ายเอียงไปทางซ้าย ปฏิบัติครบ ๓ รอบ"
+        ],
+        benefits: "แก้อาการปวดตึงข้อมือ นิ้วล็อก และบริหารกล้ามเนื้ออุ้งเชิงกรานและระบบขับถ่ายลม",
+        precaution: ""
+      },
+      {
+        id: 3,
+        thaiNum: "๓",
+        name: "แก้ปวดท้องและข้อเท้า และแก้ลมปวดศรีษะ",
+        spokenTitle: "ท่าที่ ๓ แก้ปวดท้องและข้อเท้า และแก้ลมปวดศรีษะ",
+        posture: "นั่ง",
+        postureLabel: "🧘 ท่านั่งขัดสมาธิ",
+        groups: ["upper", "lower"],
+        senSib: ["สุมนา", "อิทา", "ปิงคลา"],
+        bannerTone: "bg-teal-50",
+        strokeColor: "#0F766E",
+        summary: "ยืดเหยียดลำตัวและนวดกดบั้นเอว บรรเทาอาการปวดท้อง ท้องอืดเฟ้อ ปวดข้อเท้า และลมปวดศีรษะ",
+        caption: "ประสานมือชูขึ้นเหนือศีรษะหงายฝ่ามือ แล้ววาดแขนไปด้านหลังกำหมัดกดบั้นเอว",
+        prep: "นั่งขัดสมาธิ ประสานมือทั้งสองข้างคว่ำฝ่ามือไว้บริเวณระดับลิ้นปี่",
+        steps: [
+          "สูดลมหายใจเข้าลึกๆ พร้อมพลิกหงายฝ่ามือชูเหยียดขึ้นเหนือศีรษะ แขนเหยียดตรงตึง",
+          "กลั้นลมหายใจไว้สักครู่ แขม่วท้อง ขมิบก้น ยืดลำตัวขึ้นให้สุด",
+          "ค่อยๆ ผ่อนลมหายใจออก คลายมือวาดแขนทั้งสองข้างไปด้านหลัง กำหมัดหลวมๆ กดนวดบริเวณบั้นเอว",
+          "ไล่กดนวดจากบั้นเอวด้านข้างเข้าหากึ่งกลางหลัง ปฏิบัติครบ ๓ รอบ"
+        ],
+        benefits: "บรรเทาอาการปวดท้อง ท้องอืด ปวดเมื่อยบั้นเอว ข้อเท้า และอาการลมปวดศีรษะ",
+        precaution: ""
+      },
+      {
+        id: 4,
+        thaiNum: "๔",
+        name: "แก้ลมเจ็บศรีษะและตามัว และแก้เกียจ",
+        spokenTitle: "ท่าที่ ๔ แก้ลมเจ็บศรีษะและตามัว และแก้เกียจ",
+        posture: "นั่ง",
+        postureLabel: "🧘 ท่านั่งขัดสมาธิ",
+        groups: ["upper"],
+        senSib: ["สุมนา", "อิทา", "ปิงคลา", "กาละทารี"],
+        bannerTone: "bg-rose-50",
+        strokeColor: "#C86A4B",
+        summary: "ดัดฝ่ามือเหยียดแขน ๔ ทิศทาง ช่วยระบายลมติดขัดบริเวณศีรษะ ดวงตา คอ บ่า ไหล่ และแก้อาการอ่อนเพลีย",
+        caption: "ประสานมือดัดฝ่ามือเหยียดไปซ้าย → ขวา → หน้า → เหนือศีรษะ แล้วพักมือบนศีรษะ",
+        prep: "นั่งขัดสมาธิ ลำตัวตรง ประสานนิ้วมือทั้งสองข้างไว้ระดับลิ้นปี่",
+        steps: [
+          "เหยียดทางซ้าย: สูดลมหายใจเข้า ดัดพลิกฝ่ามือเหยียดแขนไปทางซ้ายจนตึง กลั้นหายใจสักครู่ แล้วผ่อนลมหายใจออกดึงมือกลับที่ลิ้นปี่",
+          "เหยียดทางขวา: สูดลมหายใจเข้า ดัดพลิกฝ่ามือเหยียดแขนไปทางขวาจนตึง กลั้นหายใจสักครู่ แล้วผ่อนลมหายใจออกดึงมือกลับ",
+          "เหยียดด้านหน้า: สูดลมหายใจเข้า ดัดพลิกฝ่ามือเหยียดแขนตรงไปข้างหน้า กลั้นหายใจสักครู่ แล้วผ่อนลมหายใจออกดึงมือกลับ",
+          "เหยียดเหนือศีรษะ: สูดลมหายใจเข้า ดัดพลิกฝ่ามือชูเหยียดขึ้นเหนือศีรษะ กลั้นหายใจสักครู่ แล้วผ่อนลมหายใจออกลดมือลงพักบนศีรษะ"
+        ],
+        benefits: "บรรเทาอาการปวดศีรษะ ตาพร่ามัว ยืดคลายคอ บ่า ไหล่ และแก้อาการเกียจคร้าน อ่อนเพลีย",
+        precaution: ""
+      },
+      {
+        id: 5,
+        thaiNum: "๕",
+        name: "แก้แขนขัด และแก้ขัดแขน",
+        spokenTitle: "ท่าที่ ๕ แก้แขนขัด และแก้ขัดแขน",
+        posture: "นั่ง",
+        postureLabel: "🧘 ท่านั่งขัดสมาธิ",
+        groups: ["upper"],
+        senSib: ["กาละทารี", "สหัสสมังสี", "ทวารี"],
+        bannerTone: "bg-purple-50",
+        strokeColor: "#6D28D9",
+        summary: "บริหารหัวไหล่และสะบัก แก้อาการไหล่ติด แขนขัด ยกแขนไม่ขึ้น",
+        caption: "ยกศอกซ้ายตั้งฉาก มือขวากุมใต้ศอกดึงข้ามไปขวาให้มือไล้คาง สลับทั้งฝ่ามือและหลังมือ",
+        prep: "นั่งขัดสมาธิ ยกศอกซ้ายขึ้นตั้งฉากกับลำตัว หันฝ่ามือซ้ายแนบแก้มซ้าย มือขวากุมใต้ข้อศอกซ้าย",
+        steps: [
+          "สูดลมหายใจเข้าลึกๆ พร้อมใช้มือขวาดึงข้อศอกซ้ายข้ามไปทางขวาให้มากที่สุด โดยให้ฝ่ามือซ้ายลูบไล้ผ่านคางไปทางแก้มขวา",
+          "กลั้นลมหายใจไว้สักครู่ แขม่วท้อง ขมิบก้น",
+          "ค่อยๆ ผ่อนลมหายใจออก คลายมือกลับมาอยู่ในท่าเตรียม",
+          "เปลี่ยนเป็นหันหลังมือซ้ายแนบแก้มซ้าย แล้วดึงศอกซ้ายข้ามไปทางขวาเช่นเดียวกัน จากนั้นสลับทำข้างขวา"
+        ],
+        benefits: "แก้อาการไหล่ติด แขนขัด และคลายกล้ามเนื้อสะบักและต้นแขน",
+        precaution: ""
+      },
+      {
+        id: 6,
+        thaiNum: "๖",
+        name: "แก้กล่อน และแก้เข่าขัด",
+        spokenTitle: "ท่าที่ ๖ แก้กล่อน และแก้เข่าขัด",
+        posture: "นั่ง",
+        postureLabel: "🧘 ท่านั่งเหยียดขา",
+        groups: ["lower"],
+        senSib: ["อิทา", "ปิงคลา", "สหัสสมังสี", "ทวารี"],
+        bannerTone: "bg-orange-50",
+        strokeColor: "#C86A4B",
+        summary: "นวดไล่แนวขาและก้มจับปลายเท้า ช่วยให้เลือดลมไหลเวียนผ่านข้อเข่าและน่องได้ดีขึ้น",
+        caption: "นั่งเหยียดขาตรงเท้าชิด นวดจากต้นขาลงไปจับปลายเท้าก้มหน้า แล้วนวดกลับขึ้นมา",
+        prep: "นั่งเหยียดขาทั้งสองข้างตรงไปข้างหน้า ส้นเท้าและปลายเท้าชิดกัน วางมือทั้งสองข้างบนต้นขา",
+        steps: [
+          "สูดลมหายใจเข้าลึกๆ พร้อมใช้มือทั้งสองข้างบีบนวดไล่จากต้นขาลงไปตามหน้าแข้งจนถึงข้อเท้า",
+          "ก้มศีรษะลง มือทั้งสองข้างจับที่ปลายเท้า ดึงปลายเท้าเข้าหาตัวให้ขาเหยียดตึง",
+          "กลั้นลมหายใจไว้สักครู่ แขม่วท้อง ขมิบก้น",
+          "ค่อยๆ ผ่อนลมหายใจออก เงยศีรษะขึ้นและบีบนวดไล่จากข้อเท้ากลับขึ้นมาที่ต้นขา ปฏิบัติครบ ๓ รอบ"
+        ],
+        benefits: "แก้อาการปวดตึงเข่า เข่าขัด ปวดน่อง และบรรเทาอาการกล่อนลงฝัก",
+        precaution: ""
+      },
+      {
+        id: 7,
+        thaiNum: "๗",
+        name: "แก้กล่อนปัตคาต และแก้เส้นมหาสนุกระงับ",
+        spokenTitle: "ท่าที่ ๗ แก้กล่อนปัตคาต และแก้เส้นมหาสนุกระงับ",
+        posture: "นั่ง",
+        postureLabel: "🧘 ท่านั่งพับเข่าข้างเดียว",
+        groups: ["upper", "lower"],
+        senSib: ["กาละทารี", "สหัสสมังสี", "ทวารี"],
+        bannerTone: "bg-emerald-50",
+        strokeColor: "#2A5C4B",
+        summary: "ยืดเหยียดแนวทแยงคล้ายท่าคนง้างธนู คลายอาการตึงรั้งของหลัง เอว สะโพก และสะบัก",
+        caption: "เหยียดขาซ้ายเฉียง พับเข่าขวา ยื่นหมัดซ้ายไปทางปลายเท้าพร้อมดึงศอกขวาเหมือนง้างธนู",
+        prep: "นั่งเหยียดขาซ้ายเฉียงออกไปด้านข้าง พับเข่าขวาให้ฝ่าเท้าขวาชิดต้นขาซ้าย กำหมัดทั้งสองข้างยกขึ้นระดับหน้าอก",
+        steps: [
+          "สูดลมหายใจเข้าลึกๆ พร้อมยื่นกำปั้นซ้ายเหยียดตรงออกไปทางปลายเท้าซ้าย คว่ำหมัดลง",
+          "ขณะเดียวกันให้ดึงศอกขวาไปด้านหลังให้สุดคล้ายท่าง้างคันธนู พร้อมหันหน้ามองตามกำปั้นซ้าย",
+          "กลั้นลมหายใจไว้สักครู่ แขม่วท้อง ขมิบก้น",
+          "ค่อยๆ ผ่อนลมหายใจออก ดึงมือกลับระดับหน้าอก จากนั้นสลับเหยียดขาขวา พับเข่าซ้าย"
+        ],
+        benefits: "แก้อาการปวดตึงหลัง เอว สะโพก ขา และยืดคลายกล้ามเนื้ออกและสะบัก",
+        precaution: ""
+      },
+      {
+        id: 8,
+        thaiNum: "๘",
+        name: "แก้ลมในแขน",
+        spokenTitle: "ท่าที่ ๘ แก้ลมในแขน",
+        posture: "นั่ง",
+        postureLabel: "🧘 ท่านั่งชันเข่า",
+        groups: ["upper"],
+        senSib: ["กาละทารี", "สุมนา"],
+        bannerTone: "bg-amber-50",
+        strokeColor: "#AD6B1B",
+        summary: "ดัดยืดท้องแขนและกรีดพับนิ้วมือทีละนิ้ว ช่วยบรรเทาอาการมือชา ปวดตึงแขน และนิ้วล็อก",
+        caption: "นั่งชันเข่าซ้าย ยื่นแขนซ้ายระดับไหล่ มือขวาดึงนิ้วมือซ้ายเข้าหาตัว แล้วกางนิ้วกรีดพับ",
+        prep: "นั่งชันเข่าซ้ายขึ้น ขาขวาพับราบกับพื้น ยื่นแขนซ้ายเหยียดตรงระดับหัวไหล่ หงายฝ่ามือ มือขวาจับปลายนิ้วมือซ้าย",
+        steps: [
+          "สูดลมหายใจเข้าลึกๆ พร้อมใช้มือขวาดึงปลายนิ้วมือซ้ายเข้าหาลำตัวจนรู้สึกตึงท้องแขน",
+          "กลั้นลมหายใจไว้สักครู่ แขม่วท้อง ขมิบก้น",
+          "ค่อยๆ ผ่อนลมหายใจออก ปล่อยมือขวา กางนิ้วมือซ้ายออกเต็มที่ แล้วกรีดพับนิ้วมือซ้ายลงทีละนิ้วจนครบ ๕ นิ้วและหักข้อมือลง",
+          "สลับเป็นชันเข่าขวา ยื่นแขนขวา ปฏิบัติเช่นเดียวกัน"
+        ],
+        benefits: "แก้อาการชาปลายนิ้ว ปวดตึงแขน ข้อมือ และป้องกันอาการนิ้วล็อก",
+        precaution: ""
+      },
+      {
+        id: 9,
+        thaiNum: "๙",
+        name: "ดำรงกายอายุยืน",
+        spokenTitle: "ท่าที่ ๙ ดำรงกายอายุยืน",
+        posture: "ยืน",
+        postureLabel: "🧍 ท่ายืนย่อเข่า",
+        groups: ["lower"],
+        senSib: ["อิทา", "ปิงคลา", "สหัสสมังสี", "ทวารี", "สุขุมัง", "สิขิณี"],
+        bannerTone: "bg-teal-50",
+        strokeColor: "#0F766E",
+        summary: "เสริมความแข็งแรงของกล้ามเนื้อขา เข่า สะโพก และฝึกการทรงตัวและระบบหายใจให้สมบูรณ์",
+        caption: "ยืนแยกขาแบะปลายเท้า กำหมัดซ้อนกันระดับอก ย่อตัวลงช้าๆ หลังตรง",
+        prep: "ยืนตรง แยกขาทั้งสองข้างกว้างกว่าช่วงไหล่เล็กน้อย แบะปลายเท้าออกด้านข้าง กำหมัดซ้อนกันไว้ระดับหน้าอก",
+        steps: [
+          "สูดลมหายใจเข้าลึกๆ พร้อมค่อยๆ ย่อเข่าทั้งสองข้างลงช้าๆ โดยรักษาลำตัวและแผ่นหลังให้ตั้งตรง",
+          "กลั้นลมหายใจไว้สักครู่ แขม่วท้อง ขมิบก้น ค้างอยู่ในท่าย่อตัว",
+          "ค่อยๆ ผ่อนลมหายใจออกช้าๆ พร้อมยืดเข่ายืนตัวตรงกลับมาอยู่ในท่าเตรียม",
+          "ปฏิบัติซ้ำอย่างช้าๆ และมั่นคงครบ ๓ รอบ"
+        ],
+        benefits: "เสริมสร้างความแข็งแรงของขา เข่า สะโพก หลัง และฝึกการทรงตัวและการหายใจ",
+        precaution: ""
+      },
+      {
+        id: 10,
+        thaiNum: "๑๐",
+        name: "แก้ไหล่ ขา และแก้เข่า ขา",
+        spokenTitle: "ท่าที่ ๑๐ แก้ไหล่ ขา และแก้เข่า ขา",
+        posture: "ยืน",
+        postureLabel: "🧍 ท่ายืนก้าวเฉียง",
+        groups: ["upper", "lower"],
+        senSib: ["กาละทารี", "สหัสสมังสี", "ทวารี", "จันทภูสัง", "รุชัง"],
+        bannerTone: "bg-rose-50",
+        strokeColor: "#C86A4B",
+        summary: "ย่อตัวกดหน้าขาพร้อมบิดลำตัวมองข้ามไหล่ ช่วยคลายกล้ามเนื้อไหล่ สะบัก ต้นขา และข้อเข่า",
+        caption: "ยืนก้าวขาซ้ายเฉียง มือซ้ายวางหน้าขา มือขวาท้าวสะโพก ย่อตัวพร้อมบิดหน้ามองขวา",
+        prep: "ยืนแยกขา ก้าวขาซ้ายเฉียงออกไปข้างหน้า มือซ้ายวางคว่ำบนหน้าขาซ้ายเหนือเข่า มือขวาท้าวสะโพกขวา",
+        steps: [
+          "สูดลมหายใจเข้าลึกๆ พร้อมย่อเข่าซ้ายลงน้ำหนักไปที่ขาซ้าย ใช้ส้นมือซ้ายกดเน้นลงบนหน้าขาซ้าย",
+          "พร้อมกันนั้นให้บิดลำตัวและหันศีรษะมองข้ามไหล่ไปทางด้านขวาให้มากที่สุด",
+          "กลั้นลมหายใจไว้สักครู่ แขม่วท้อง ขมิบก้น",
+          "ค่อยๆ ผ่อนลมหายใจออก คลายท่ากลับมายืนตรง แล้วสลับก้าวขาขวาเฉียงไปข้างหน้า"
+        ],
+        benefits: "คลายกล้ามเนื้อหัวไหล่ สะบัก ต้นขา ข้อเข่า และช่วยบิดยืดกระดูกสันหลัง",
+        precaution: ""
+      },
+      {
+        id: 11,
+        thaiNum: "๑๑",
+        name: "แก้โรคในอก",
+        spokenTitle: "ท่าที่ ๑๑ แก้โรคในอก",
+        posture: "นอน",
+        postureLabel: "🛌 ท่านอนหงาย",
+        groups: ["upper"],
+        senSib: ["สุมนา", "อิทา", "ปิงคลา"],
+        bannerTone: "bg-purple-50",
+        strokeColor: "#6D28D9",
+        summary: "บริหารขยายทรวงอกและปอดผ่านจังหวะที่ ๑ และจังหวะที่ ๒ บรรเทาอาการแน่นหน้าอกและหายใจไม่ทั่วท้อง",
+        caption: "นอนหงายแบ่งจังหวะที่ ๑ เหยียดแขนเหนือศีรษะ และจังหวะที่ ๒ ดัดมือประสานขึ้นเหนือศีรษะ-ท้องน้อยพร้อมยกคาง",
+        prep: "นอนหงายราบกับพื้น ขาทั้งสองข้างเหยียดตรงชิดกัน แขนวางแนบข้างลำตัว",
+        steps: [
+          "จังหวะที่ ๑: สูดลมหายใจเข้าลึกๆ ยกแขนทั้งสองข้างเหยียดตรงขึ้นเหนือศีรษะให้ต้นแขนชิดใบหู กลั้นหายใจสักครู่ แล้วผ่อนลมหายใจออกลดแขนลงข้างลำตัว",
+          "จังหวะที่ ๒: ประสานนิ้วมือทั้งสองข้างไว้บนหน้าท้อง สูดลมหายใจเข้า ดัดพลิกฝ่ามือชูเหยียดขึ้นเหนือศีรษะ",
+          "ผ่อนลมหายใจออก ลดมือลงมาพักที่หน้าผาก แล้วสูดลมหายใจเข้าดัดพลิกฝ่ามือเหยียดลงไปทางท้องน้อย พร้อมยกคางขึ้นและงุ้มปลายเท้าลง",
+          "กลั้นหายใจสักครู่ แล้วผ่อนลมหายใจออกคลายท่า ปฏิบัติครบ ๓ รอบ"
+        ],
+        benefits: "ขยายทรวงอกและปอด บรรเทาอาการแน่นหน้าอก หายใจไม่ทั่วท้อง และยืดกล้ามเนื้อหน้าท้อง",
+        precaution: ""
+      },
+      {
+        id: 12,
+        thaiNum: "๑๒",
+        name: "แก้ตะคริวมือตะคริวเท้า",
+        spokenTitle: "ท่าที่ ๑๒ แก้ตะคริวมือตะคริวเท้า",
+        posture: "ยืน",
+        postureLabel: "🧍 ท่ายืนยกขางอเข่า",
+        groups: ["upper", "lower"],
+        senSib: ["กาละทารี", "สหัสสมังสี", "ทวารี"],
+        bannerTone: "bg-orange-50",
+        strokeColor: "#C86A4B",
+        summary: "ป้องกันและบรรเทาอาการตะคริวที่น่อง ปลายเท้า และข้อมือ พร้อมฝึกการทรงตัว",
+        caption: "ยืนแยกขาย่อเล็กน้อย คว่ำมือหันส้นมือออก ยกขาซ้ายงอเข่ากระดกปลายเท้า ต้านแรงกดมือ",
+        prep: "ยืนแยกขาปลายเท้าแบะออกเล็กน้อย ย่อเข่าลงเล็กน้อย คว่ำฝ่ามือทั้งสองข้างวางบนหน้าขาโดยหันส้นมือออกไปด้านหน้า",
+        steps: [
+          "สูดลมหายใจเข้าลึกๆ พร้อมยกขาซ้ายลอยขึ้นเหนือพื้น งอเข่าซ้ายและกระดกปลายเท้าซ้ายขึ้นให้เต็มที่",
+          "ขณะเดียวกันให้ใช้มือทั้งสองข้างกดต้านแรงลงบนหน้าขา กลั้นหายใจไว้สักครู่ แขม่วท้อง ขมิบก้น",
+          "ค่อยๆ ผ่อนลมหายใจออก วางเท้าซ้ายลงกับพื้น",
+          "สลับเป็นยกขาขวา งอเข่าและกระดกปลายเท้าขวา ปฏิบัติครบ ๓ รอบ"
+        ],
+        benefits: "ป้องกันและบรรเทาอาการตะคริวที่น่อง ปลายเท้า และข้อมือ ฝึกการทรงตัวและความแข็งแรงของข้อเท้า",
+        precaution: ""
+      },
+      {
+        id: 13,
+        thaiNum: "๑๓",
+        name: "แก้ตะโพกสลักเพชร และแก้ไหล่ตะโพกขัด",
+        spokenTitle: "ท่าที่ ๑๓ แก้ตะโพกสลักเพชร และแก้ไหล่ตะโพกขัด",
+        posture: "ยืน",
+        postureLabel: "🧍 ท่ายืนก้มตัว",
+        groups: ["lower"],
+        senSib: ["อิทา", "ปิงคลา", "สหัสสมังสี", "ทวารี"],
+        bannerTone: "bg-rose-50",
+        strokeColor: "#C86A4B",
+        summary: "นวดไล่แนวขาและก้มตัวแตะพื้นขาเหยียดตรง ยืดคลายกล้ามเนื้อสะโพก (สลักเพชร) และหลังส่วนล่าง",
+        caption: "ยืนขาชิด บีบนวดจากต้นขาลงไปข้อเท้า ก้มแตะพื้นขาเหยียดตรง แล้วนวดกลับขึ้นมา",
+        prep: "ยืนตรง ขาทั้งสองข้างชิดกันหรือขนานกันช่วงสะโพก วางมือทั้งสองข้างบนต้นขา",
+        steps: [
+          "สูดลมหายใจเข้าลึกๆ พร้อมใช้มือทั้งสองข้างบีบนวดไล่จากต้นขาลงไปตามขาจนถึงข้อเท้า",
+          "ค่อยๆ ก้มตัวลง ขาเหยียดตรงไม่งอเข่า ใช้ปลายนิ้วแตะพื้นหรือวางฝ่ามือบนพื้นเท่าที่ทำได้โดยไม่ฝืน",
+          "กลั้นลมหายใจไว้สักครู่ แขม่วท้อง ขมิบก้น",
+          "ค่อยๆ ผ่อนลมหายใจออก พร้อมบีบนวดไล่จากข้อเท้ากลับขึ้นมาที่ต้นขาจนยืนตัวตรง ปฏิบัติครบ ๓ รอบ"
+        ],
+        benefits: "ยืดคลายกล้ามเนื้อสะโพก สลักเพชร หลังส่วนล่าง เส้นเอ็นใต้เข่า และหัวไหล่",
+        precaution: "ผู้ที่มีอาการปวดหลัง ปวดร้าวลงขา หรือมีอาการชา ควรหลีกเลี่ยงท่านี้"
+      },
+      {
+        id: 14,
+        thaiNum: "๑๔",
+        name: "แก้ลมเลือดนัยน์ตามัว และแก้ลมอันรัดทั้งตัว",
+        spokenTitle: "ท่าที่ ๑๔ แก้ลมเลือดนัยน์ตามัว และแก้ลมอันรัดทั้งตัว",
+        posture: "นอน",
+        postureLabel: "🛌 ท่านอนคว่ำ",
+        groups: ["upper", "lower"],
+        senSib: ["สุมนา", "อิทา", "ปิงคลา"],
+        bannerTone: "bg-amber-50",
+        strokeColor: "#AD6B1B",
+        summary: "นอนคว่ำยกศีรษะและงอพับเข่าเข้าหาสะโพก กระตุ้นเลือดลมทั่วลำตัวสู่ศีรษะและดวงตา",
+        caption: "นอนคว่ำ ส้นเท้าชิด มือประสานวางใต้คาง ยกศีรษะขึ้นพร้อมงอเข่าทั้งสองข้างปลายเท้างุ้ม",
+        prep: "นอนคว่ำราบกับพื้น ส้นเท้าและเข่าชิดกัน ประสานมือทั้งสองข้างวางรองไว้ใต้คาง",
+        steps: [
+          "สูดลมหายใจเข้าลึกๆ พร้อมค่อยๆ ยกศีรษะและหน้าอกขึ้น โดยให้หน้าท้องยังแนบติดพื้น",
+          "ขณะเดียวกันให้งอเข่าพับขาทั้งสองข้างเข้าหาสะโพก ให้เข่าชิดกันและงุ้มปลายเท้าชี้ไปทางด้านหลัง",
+          "กลั้นลมหายใจไว้สักครู่ แขม่วท้อง ขมิบก้น",
+          "ค่อยๆ ผ่อนลมหายใจออก ลดศีรษะและเหยียดขาลงราบกับพื้น ปฏิบัติครบ ๓ รอบ"
+        ],
+        benefits: "บริหารกล้ามเนื้อหลัง คอ บ่า ไหล่ กระตุ้นการไหลเวียนโลหิตสู่ศีรษะและดวงตา คลายอาการเมื่อยรัดทั้งตัว",
+        precaution: "ผู้ที่มีอาการเวียนศีรษะ ปวดต้นคอ หรือชาแขน ควรหลีกเลี่ยงท่านี้"
+      },
+      {
+        id: 15,
+        thaiNum: "๑๕",
+        name: "แก้เมื่อยปลายมือปลายเท้า",
+        spokenTitle: "ท่าที่ ๑๕ แก้เมื่อยปลายมือปลายเท้า",
+        posture: "นอน",
+        postureLabel: "🛌 ท่านอนตะแคง",
+        groups: ["lower"],
+        senSib: ["จันทภูสัง", "รุชัง", "สหัสสมังสี", "ทวารี"],
+        bannerTone: "bg-teal-50",
+        strokeColor: "#0F766E",
+        summary: "นอนตะแคงจับข้อเท้าเหนี่ยวยกขึ้นพร้อมยกศีรษะ ยืดเหยียดหน้าขา สีข้าง และสะโพก",
+        caption: "นอนตะแคงซ้าย ศีรษะหนุนต้นแขนซ้าย มือขวาจับข้อเท้าขวาเหนี่ยวยกขึ้นพร้อมยกศีรษะ",
+        prep: "นอนตะแคงซ้าย เหยียดขาทั้งสองข้างตรงซ้อนกัน ศีรษะหนุนต้นแขนซ้าย มือขวาวางบนสะโพกขวา",
+        steps: [
+          "เลื่อนมือขวาลงไปจับที่ข้อเท้าขวา หรือหลังเท้าขวาให้มั่นคง",
+          "สูดลมหายใจเข้าลึกๆ พร้อมออกแรงเหนี่ยวดึงข้อเท้าขวายกขึ้นจนเข่าขวาแยกออกจากเข่าซ้ายและแขนขวาเหยียดตึง",
+          "พร้อมกันนั้นให้ยกศีรษะขึ้นจากต้นแขนซ้าย กลั้นหายใจไว้สักครู่ แขม่วท้อง ขมิบก้น",
+          "ค่อยๆ ผ่อนลมหายใจออก วางศีรษะและขากลับลงที่เดิม แล้วพลิกตัวนอนตะแคงขวาปฏิบัติสลับข้าง"
+        ],
+        benefits: "แก้อาการปวดเมื่อยตึงบริเวณหน้าขา สะโพก สีข้าง ต้นคอ และปลายมือปลายเท้า",
+        precaution: ""
+      }
+    ];
+
+    /* ============================================================================
+       2. ALL 10 SEN SIB LINES
+       ============================================================================ */
+    const SEN_SIB_LIST = [
+      { name: "๑. เส้นสุมนา", origin: "รอบสะดือ", pathway: "แล่นตรงขึ้นผ่านลิ้นปี่ กลางหน้าอก ลำคอ สิ้นสุดที่โคนลิ้น", symptom: "แน่นหน้าอก หายใจขัด ลิ้นกระด้างคางแข็ง", poses: [1, 2, 3, 4, 8, 11, 14] },
+      { name: "๒. เส้นอิทา", origin: "รอบสะดือซ้าย", pathway: "แล่นลงหัวหน่าว วนลงขาซ้าย ขึ้นตามแนวสันหลังซ้าย ขึ้นศีรษะ สิ้นสุดที่รูจมูกซ้าย", symptom: "ปวดศีรษะซีกซ้าย ตาพร่า ปวดต้นคอและหลังซ้าย", poses: [1, 3, 4, 6, 9, 11, 13, 14] },
+      { name: "๓. เส้นปิงคลา", origin: "รอบสะดือขวา", pathway: "แล่นลงหัวหน่าว วนลงขาขวา ขึ้นตามแนวสันหลังขวา ขึ้นศีรษะ สิ้นสุดที่รูจมูกขวา", symptom: "ปวดศีรษะซีกขวา ตาพร่า ปวดต้นคอและหลังขวา", poses: [1, 3, 4, 6, 9, 11, 13, 14] },
+      { name: "๔. เส้นกาละทารี", origin: "รอบสะดือ", pathText: "แตกแขนงแล่นขึ้นตามแขนทั้งสองข้างถึงปลายนิ้วมือ และลงขาทั้งสองข้างถึงปลายนิ้วเท้า", symptom: "ปวดเมื่อยแขนขา ไหล่ติด ชาปลายมือปลายเท้า ตะคริว", poses: [2, 4, 5, 7, 8, 10, 12] },
+      { name: "๕. เส้นสหัสสมังสี", origin: "รอบสะดือซ้าย", pathway: "แล่นลงขาซ้ายด้านใน วนฝ่าเท้า ขึ้นขาซ้ายด้านนอก ผ่านอกซ้าย สิ้นสุดที่ดวงตาซ้าย", symptom: "ปวดตึงขาซ้าย เข่าขัด ตาซ้ายมัว", poses: [5, 6, 7, 9, 10, 12, 13, 15] },
+      { name: "๖. เส้นทวารี", origin: "รอบสะดือขวา", pathway: "แล่นลงขาขวาด้านใน วนฝ่าเท้า ขึ้นขาขวาด้านนอก ผ่านอกขวา สิ้นสุดที่ดวงตาขวา", symptom: "ปวดตึงขาขวา เข่าขัด ตาขวามัว", poses: [5, 6, 7, 9, 10, 12, 13, 15] },
+      { name: "๗. เส้นจันทภูสัง", origin: "รอบสะดือซ้าย", pathway: "แล่นขึ้นซีกซ้ายของลำตัว ผ่านราวนมซ้าย ลำคอ สิ้นสุดที่หูซ้าย", symptom: "หูอื้อซ้าย ปวดตึงสีข้างและลำคอซีกซ้าย", poses: [10, 15] },
+      { name: "๘. เส้นรุชัง", origin: "รอบสะดือขวา", pathway: "แล่นขึ้นซีกขวาของลำตัว ผ่านราวนมขวา ลำคอ สิ้นสุดที่หูขวา", symptom: "หูอื้อขวา ปวดตึงสีข้างและลำคอซีกขวา", poses: [10, 15] },
+      { name: "๙. เส้นสุขุมัง", origin: "รอบสะดือ", pathway: "แล่นลงไปสิ้นสุดที่บริเวณทวารหนัก", symptom: "ท้องผูก ริดสีดวงทวาร อุ้งเชิงกรานหย่อน", poses: [2, 9] },
+      { name: "๑๐. เส้นสิขิณี", origin: "รอบสะดือ", pathway: "แล่นลงไปสิ้นสุดที่บริเวณหัวหน่าวและอวัยวะสืบพันธุ์", symptom: "ปวดท้องน้อย ขัดเบา กล่อนลงฝัก", poses: [2, 9] }
+    ];
+
+    /* ============================================================================
+       3. CUSTOM VECTOR ILLUSTRATIONS FOR ALL 15 POSES
+       ============================================================================ */
+    function buildPoseArtSVG(id, cloth = "#2A5C4B") {
+      const skin = "#FDE68A";
+      const mat = "#E5E7EB";
+      const arr = "#D4882A";
+      const defs = `<defs><marker id="m-${id}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="${arr}"/></marker></defs>`;
+
+      const illustrations = {
+        1: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="170" rx="82" ry="10" fill="${mat}"/><path d="M80 160 C96 142, 164 142, 180 160 C166 170, 94 170, 80 160 Z" fill="${cloth}" opacity="0.9"/><path d="M104 90 L156 90 L164 148 L96 148 Z" fill="${cloth}"/><circle cx="130" cy="60" r="22" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M104 98 L84 78 L108 58" stroke="${skin}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 98 L176 78 L152 58" stroke="${skin}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 40 C122 32, 138 32, 146 40" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-1)"/></svg>`,
+        2: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="170" rx="82" ry="10" fill="${mat}"/><path d="M80 160 C96 142, 164 142, 180 160 C166 170, 94 170, 80 160 Z" fill="${cloth}" opacity="0.9"/><path d="M104 88 L156 88 L164 148 L96 148 Z" fill="${cloth}"/><circle cx="130" cy="58" r="21" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M104 100 L84 114 L124 110" stroke="${skin}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 100 L176 114 L136 110" stroke="${skin}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M126 114 L134 90 L140 114 Z" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M104 90 L120 94" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-2)"/></svg>`,
+        3: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="172" rx="82" ry="10" fill="${mat}"/><path d="M80 162 C96 146, 164 146, 180 162 C166 171, 94 171, 80 162 Z" fill="${cloth}" opacity="0.9"/><path d="M104 94 L156 94 L164 150 L96 150 Z" fill="${cloth}"/><circle cx="130" cy="68" r="20" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M104 98 L98 50 L126 28" stroke="${skin}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 98 L162 50 L134 28" stroke="${skin}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="116" y="21" width="28" height="10" rx="5" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M130 18 L130 6" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-3)"/></svg>`,
+        4: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="170" rx="82" ry="10" fill="${mat}"/><path d="M80 160 C96 142, 164 142, 180 160 C166 170, 94 170, 80 160 Z" fill="${cloth}" opacity="0.9"/><path d="M104 90 L156 90 L164 148 L96 148 Z" fill="${cloth}"/><circle cx="130" cy="60" r="20" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M104 98 L60 84" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M156 98 L64 90" stroke="${skin}" stroke-width="9" stroke-linecap="round"/><rect x="48" y="76" width="12" height="22" rx="5" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M44 87 L26 87" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-4)"/><path d="M190 87 L212 87" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-4)"/></svg>`,
+        5: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="170" rx="82" ry="10" fill="${mat}"/><path d="M80 160 C96 142, 164 142, 180 160 C166 170, 94 170, 80 160 Z" fill="${cloth}" opacity="0.9"/><path d="M104 90 L156 90 L164 148 L96 148 Z" fill="${cloth}"/><circle cx="130" cy="60" r="20" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M104 98 L134 110 L144 70" stroke="${skin}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 100 L138 118" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M124 122 L154 122" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-5)"/></svg>`,
+        6: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="168" rx="102" ry="10" fill="${mat}"/><path d="M72 152 L205 152 L205 138" stroke="${cloth}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M72 150 C82 112, 112 98, 146 108 L134 142 L72 152 Z" fill="${cloth}"/><circle cx="156" cy="102" r="18" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M134 110 L202 140" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M120 90 L186 118" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-6)"/></svg>`,
+        7: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="170" rx="98" ry="10" fill="${mat}"/><path d="M135 156 L44 156" stroke="${cloth}" stroke-width="15" stroke-linecap="round"/><path d="M135 156 L182 148 L152 160" stroke="${cloth}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 92 L160 92 L164 150 L108 150 Z" fill="${cloth}"/><circle cx="134" cy="62" r="20" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M112 100 L54 100" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M160 100 L198 88 L176 108" stroke="${skin}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M46 88 L28 88" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-7)"/></svg>`,
+        8: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="170" rx="88" ry="10" fill="${mat}"/><path d="M105 158 L132 118 L154 158" stroke="${cloth}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 160 L168 160" stroke="${cloth}" stroke-width="14" stroke-linecap="round"/><path d="M92 90 L142 90 L146 152 L88 152 Z" fill="${cloth}"/><circle cx="116" cy="60" r="20" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M138 98 L198 98" stroke="${skin}" stroke-width="10" stroke-linecap="round"/><path d="M198 98 L204 82" stroke="${skin}" stroke-width="6" stroke-linecap="round"/><path d="M136 110 L182 110 L200 90" stroke="${skin}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M212 82 L194 78" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-8)"/></svg>`,
+        9: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="178" rx="82" ry="9" fill="${mat}"/><path d="M110 112 L82 140 L82 172" stroke="${cloth}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 112 L178 140 L178 172" stroke="${cloth}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 62 L156 62 L160 116 L100 116 Z" fill="${cloth}"/><circle cx="130" cy="34" r="19" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M104 72 L124 86 L136 86 L156 72" stroke="${skin}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 118 L62 144" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-9)"/></svg>`,
+        10: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="178" rx="88" ry="9" fill="${mat}"/><path d="M116 110 L80 138 L76 172" stroke="${cloth}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M144 110 L178 172" stroke="${cloth}" stroke-width="15" stroke-linecap="round"/><path d="M106 60 L154 60 L156 114 L104 114 Z" fill="${cloth}"/><circle cx="130" cy="34" r="19" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M106 70 L84 128" stroke="${skin}" stroke-width="9" stroke-linecap="round"/><path d="M154 70 L170 94 L156 108" stroke="${skin}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M148 32 L172 32" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-10)"/></svg>`,
+        11: `<svg viewBox="0 0 260 190" fill="none">${defs}<rect x="24" y="142" width="212" height="10" rx="5" fill="${mat}"/><circle cx="78" cy="124" r="16" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M94 126 L156 126 L156 140 L94 140 Z" fill="${cloth}"/><path d="M156 132 L224 132" stroke="${cloth}" stroke-width="14" stroke-linecap="round"/><path d="M98 128 L34 128" stroke="${skin}" stroke-width="9" stroke-linecap="round"/><path d="M30 114 L16 114" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-11)"/></svg>`,
+        12: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="178" rx="78" ry="9" fill="${mat}"/><path d="M140 110 L144 172" stroke="${cloth}" stroke-width="15" stroke-linecap="round"/><path d="M114 110 L88 118 L92 148 L78 144" stroke="${cloth}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M106 60 L154 60 L156 114 L104 114 Z" fill="${cloth}"/><circle cx="130" cy="34" r="19" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M106 70 L92 112" stroke="${skin}" stroke-width="9" stroke-linecap="round"/><path d="M154 70 L150 112" stroke="${skin}" stroke-width="9" stroke-linecap="round"/><path d="M68 130 L68 110" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-12)"/></svg>`,
+        13: `<svg viewBox="0 0 260 190" fill="none">${defs}<ellipse cx="130" cy="178" rx="82" ry="9" fill="${mat}"/><path d="M112 98 L112 172" stroke="${cloth}" stroke-width="15" stroke-linecap="round"/><path d="M112 98 C138 90, 158 106, 154 136 L134 136 Z" fill="${cloth}"/><circle cx="154" cy="142" r="16" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M142 120 L138 170" stroke="${skin}" stroke-width="9" stroke-linecap="round"/><path d="M174 120 L174 150" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-13)"/></svg>`,
+        14: `<svg viewBox="0 0 260 190" fill="none">${defs}<rect x="24" y="150" width="212" height="10" rx="5" fill="${mat}"/><path d="M84 108 C106 132, 134 140, 166 140 L166 148 L84 138 Z" fill="${cloth}"/><circle cx="78" cy="90" r="17" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M94 118 L76 108 L82 142" stroke="${skin}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M166 142 L198 142 L184 96" stroke="${cloth}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 78 L62 60" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-14)"/></svg>`,
+        15: `<svg viewBox="0 0 260 190" fill="none">${defs}<rect x="24" y="150" width="212" height="10" rx="5" fill="${mat}"/><path d="M84 128 L154 132 L154 146 L84 146 Z" fill="${cloth}"/><path d="M154 140 L220 142" stroke="${cloth}" stroke-width="13" stroke-linecap="round"/><path d="M154 134 L208 106" stroke="${cloth}" stroke-width="14" stroke-linecap="round"/><circle cx="70" cy="116" r="17" fill="${skin}" stroke="#78350F" stroke-width="2"/><path d="M84 140 L52 140" stroke="${skin}" stroke-width="8" stroke-linecap="round"/><path d="M104 128 L204 106" stroke="${skin}" stroke-width="8" stroke-linecap="round"/><path d="M214 96 L214 76" stroke="${arr}" stroke-width="2.5" stroke-linecap="round" marker-end="url(#m-15)"/></svg>`
+      };
+
+      return illustrations[id] || "";
+    }
+
+    /* ============================================================================
+       4. STATE & INITIALIZATION
+       ============================================================================ */
+    let currentIdx = 0;
+    let isCardFlipped = false;
+    let donePoseIds = new Set();
+    let fontMode = 'large';
+    let autoReadEnabled = false;
+    let voiceRate = 0.95;
+    let stepCursor = 0;
+
+    try {
+      const storedDone = JSON.parse(localStorage.getItem('ruesi15_done_poses') || '[]');
+      if (Array.isArray(storedDone)) donePoseIds = new Set(storedDone);
+      fontMode = localStorage.getItem('ruesi15_font_mode') || 'large';
+      autoReadEnabled = localStorage.getItem('ruesi15_auto_read') === 'true';
+      voiceRate = parseFloat(localStorage.getItem('ruesi15_voice_rate') || '0.95');
+    } catch (err) {}
+
+    // 15-Second × 3-Round Timer State
+    const SECONDS_PER_ROUND = 15;
+    const TOTAL_ROUNDS = 3;
+    let activeRound = 1;
+    let secondsLeft = SECONDS_PER_ROUND;
+    let countdownTimer = null;
+    let roundPauseTimeout = null;
+    let timerActive = false;
+    let inRoundGap = false;
+
+    // Random Mode State
+    let randomPickIdx = 0;
+    let setSize = 5;
+    let generatedQueueIndices = [];
+    let activeQueueIndices = [];
+    let activeQueuePos = 0;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyFontSizeUI(fontMode);
+      applyRateUI(voiceRate);
+      document.getElementById('autoReadSwitch').checked = autoReadEnabled;
+
+      initThaiSpeech();
+      renderPosePills();
+      renderFlashcard(false);
+      renderAllGrid();
+      renderSenSibList();
+      refreshProgressUI();
+      initRandomMode();
+      initQrShare();
+      bindEvents();
+    });
+
+    /* ============================================================================
+       5. THAI SPEECH SYNTHESIS ('th-TH') NARRATION
+       ============================================================================ */
+    let selectedThaiVoice = null;
+    let speakingSequence = false;
+    let abortSequence = false;
+
+    function initThaiSpeech() {
+      if (!('speechSynthesis' in window)) {
+        document.getElementById('voiceLangStatus').textContent = "ไม่รองรับเสียงพูด";
+        return;
+      }
+
+      const loadVoices = () => {
+        const voices = window.speechSynthesis.getVoices();
+        selectedThaiVoice =
+          voices.find(v => v.lang === 'th-TH' && v.name.toLowerCase().includes('google')) ||
+          voices.find(v => v.lang === 'th-TH') ||
+          voices.find(v => v.lang && v.lang.toLowerCase().startsWith('th')) ||
+          null;
+
+        document.getElementById('voiceLangStatus').textContent = selectedThaiVoice
+          ? `th-TH พร้อม`
+          : `th-TH`;
+      };
+
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function clearSpokenHighlights() {
+      document.querySelectorAll('.spoken-focus').forEach(el => el.classList.remove('spoken-focus'));
+    }
+
+    function setSpeakingUI(active, text = "") {
+      const dot = document.getElementById('speechIndicator');
+      const caption = document.getElementById('speechCaption');
+      const stopBtn = document.getElementById('btnStopSpeech');
+      const speakBtn = document.getElementById('btnSpeakPose');
+      const speakLabel = document.getElementById('speakPoseText');
+
+      if (text) caption.textContent = text;
+
+      if (active) {
+        dot.className = "w-3 h-3 rounded-full bg-turmeric voice-dot-active shrink-0";
+        stopBtn.classList.remove('hidden');
+        speakBtn.classList.add('ring-4', 'ring-amber-300');
+        speakLabel.textContent = "กำลังบรรยายเสียง...";
+        setMusicDucking(true);
+      } else {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-stone-400 shrink-0";
+        stopBtn.classList.add('hidden');
+        speakBtn.classList.remove('ring-4', 'ring-amber-300');
+        speakLabel.textContent = "ฟังเสียงบรรยายท่านี้";
+        clearSpokenHighlights();
+        setMusicDucking(false);
+      }
+    }
+
+    function stopSpeech() {
+      abortSequence = true;
+      speakingSequence = false;
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      setSpeakingUI(false);
+    }
+
+    function speakLine(text, focusElementId = null, doneCallback = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast("อุปกรณ์นี้ไม่รองรับเสียงบรรยายภาษาไทย", "ℹ️");
+        if (doneCallback) doneCallback();
+        return;
+      }
+
+      clearSpokenHighlights();
+      if (focusElementId) {
+        const target = document.getElementById(focusElementId);
+        if (target) target.classList.add('spoken-focus');
+      }
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'th-TH';
+      if (selectedThaiVoice) utter.voice = selectedThaiVoice;
+      utter.rate = voiceRate;
+      utter.pitch = 1.0;
+      utter.volume = 1.0;
+
+      utter.onstart = () => setSpeakingUI(true, text);
+      utter.onend = () => {
+        if (doneCallback) doneCallback();
+        else {
+          speakingSequence = false;
+          setSpeakingUI(false);
+        }
+      };
+      utter.onerror = () => {
+        speakingSequence = false;
+        setSpeakingUI(false);
+      };
+
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        setSpeakingUI(false);
+      }
+    }
+
+    function runSpeechSequence(parts) {
+      stopSpeech();
+      abortSequence = false;
+      speakingSequence = true;
+
+      let idx = 0;
+      const stepNext = () => {
+        if (abortSequence || idx >= parts.length) {
+          speakingSequence = false;
+          setSpeakingUI(false);
+          return;
+        }
+        const item = parts[idx++];
+        speakLine(item.text, item.focusId, () => {
+          if (!abortSequence) {
+            setTimeout(stepNext, 240);
+          }
+        });
+      };
+
+      stepNext();
+    }
+
+    function toggleSpeakWholePose() {
+      if (speakingSequence) {
+        stopSpeech();
+        return;
+      }
+
+      const p = POSES_DATA[currentIdx];
+      const parts = [
+        {
+          text: `${p.spokenTitle} ... ${p.postureLabel.replace(/^[^\s]+\s/, '')}`,
+          focusId: 'frontInfoBox'
+        },
+        {
+          text: `ท่าเตรียม ... ${p.prep}`,
+          focusId: isCardFlipped ? 'backPrepBlock' : 'frontStepPreviewCard'
+        },
+        ...p.steps.map((st, idx) => ({
+          text: `ขั้นตอนที่ ${idx + 1} ... ${st}`,
+          focusId: isCardFlipped ? `backStepRow-${idx}` : 'frontStepPreviewCard'
+        })),
+        {
+          text: `ประโยชน์ ... ${p.benefits}`,
+          focusId: isCardFlipped ? 'backBenefitsBlock' : 'frontInfoBox'
+        }
+      ];
+
+      if (p.precaution) {
+        parts.push({
+          text: `ข้อควรระวัง ... ${p.precaution}`,
+          focusId: isCardFlipped ? 'backPrecautionBlock' : 'frontPrecautionBox'
+        });
+      }
+
+      runSpeechSequence(parts);
+    }
+
+    function speakPrepAndSteps() {
+      const p = POSES_DATA[currentIdx];
+      const parts = [
+        { text: `ท่าเตรียม ... ${p.prep}`, focusId: 'frontStepPreviewCard' },
+        ...p.steps.map((st, idx) => ({
+          text: `ขั้นตอนที่ ${idx + 1} ... ${st}`,
+          focusId: 'frontStepPreviewCard'
+        }))
+      ];
+      runSpeechSequence(parts);
+    }
+
+    function speakPart(section) {
+      const p = POSES_DATA[currentIdx];
+      if (section === 'prep') {
+        runSpeechSequence([{ text: `ท่าเตรียม ... ${p.prep}`, focusId: 'backPrepBlock' }]);
+      } else if (section === 'steps') {
+        runSpeechSequence(
+          p.steps.map((st, idx) => ({
+            text: `ขั้นตอนที่ ${idx + 1} ... ${st}`,
+            focusId: `backStepRow-${idx}`
+          }))
+        );
+      } else if (section === 'benefits') {
+        runSpeechSequence([{ text: `ประโยชน์ ... ${p.benefits}`, focusId: 'backBenefitsBlock' }]);
+      }
+    }
+
+    function speakStepByStep() {
+      const p = POSES_DATA[currentIdx];
+      if (stepCursor >= p.steps.length) stepCursor = 0;
+
+      const text = p.steps[stepCursor];
+      const displayNum = stepCursor + 1;
+      document.getElementById('frontStepText').innerHTML =
+        `<strong>ขั้นตอนที่ ${displayNum} / ${p.steps.length}:</strong> ${text}`;
+
+      stopSpeech();
+      speakLine(
+        `ขั้นตอนที่ ${displayNum} ... ${text}`,
+        isCardFlipped ? `backStepRow-${stepCursor}` : 'frontStepPreviewCard'
+      );
+      stepCursor = (stepCursor + 1) % p.steps.length;
+    }
+
+    function speakBreathPrompt(phrase) {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(phrase);
+        utter.lang = 'th-TH';
+        if (selectedThaiVoice) utter.voice = selectedThaiVoice;
+        utter.rate = Math.min(1.15, voiceRate + 0.05);
+        utter.volume = 1.0;
+        utter.onstart = () => setSpeakingUI(true, phrase);
+        utter.onend = () => setSpeakingUI(false);
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function setRate(r) {
+      voiceRate = r;
+      try { localStorage.setItem('ruesi15_voice_rate', r); } catch (e) {}
+      applyRateUI(r);
+      showToast("ปรับความเร็วเสียงบรรยายแล้ว", "🗣️");
+    }
+
+    function applyRateUI(r) {
+      document.querySelectorAll('.rt-btn').forEach(btn => {
+        if (parseFloat(btn.dataset.rt) === r) {
+          btn.className = "rt-btn px-2.5 py-1 rounded-lg text-xs font-heading font-bold bg-moss text-white";
+        } else {
+          btn.className = "rt-btn px-2.5 py-1 rounded-lg text-xs font-heading font-bold text-stone-700";
+        }
+      });
+    }
+
+    function toggleAutoRead(checked) {
+      autoReadEnabled = checked;
+      try { localStorage.setItem('ruesi15_auto_read', checked); } catch (e) {}
+      if (checked) {
+        showToast("เปิดอ่านอัตโนมัติเมื่อเปลี่ยนท่าแล้ว", "🔊");
+        toggleSpeakWholePose();
+      } else {
+        stopSpeech();
+        showToast("ปิดอ่านอัตโนมัติแล้ว", "🔇");
+      }
+    }
+
+    /* ============================================================================
+       6. FLASHCARD RENDERING & PROGRESS
+       ============================================================================ */
+    function renderPosePills() {
+      const mount = document.getElementById('posePillStrip');
+      mount.innerHTML = POSES_DATA.map((p, idx) => {
+        const active = idx === currentIdx;
+        const done = donePoseIds.has(p.id);
+        let style = "bg-cream text-ink border-stone-300 hover:bg-stone-200/70";
+        if (active) style = "bg-moss text-white border-moss shadow-2xs scale-105";
+        else if (done) style = "bg-mossSoft text-mossDark border-emerald-400";
+
+        return `
+          <button
+            onclick="selectPoseByIndex(${idx})"
+            class="w-10 h-10 rounded-xl border font-heading font-bold text-xs sm:text-sm shrink-0 transition flex items-center justify-center relative ${style}"
+            title="ท่าที่ ${p.thaiNum} ${p.name}"
+          >
+            ${p.thaiNum}
+            ${done && !active ? '<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-700 text-white text-[10px] flex items-center justify-center">✓</span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFlashcard(autoSpeak = true) {
+      const p = POSES_DATA[currentIdx];
+      const done = donePoseIds.has(p.id);
+
+      stopSpeech();
+      haltTimer();
+      activeRound = 1;
+      secondsLeft = SECONDS_PER_ROUND;
+      inRoundGap = false;
+      stepCursor = 0;
+      renderTimerUI();
+
+      if (isCardFlipped) {
+        isCardFlipped = false;
+        document.getElementById('flashcardInner').classList.remove('is-flipped');
+      }
+
+      document.getElementById('cardFrontHeader').className = `px-4 sm:px-7 py-4 ${p.bannerTone} border-b border-stone-200/80 flex flex-wrap items-center justify-between gap-2`;
+      document.getElementById('cardNumberBadge').textContent = `ท่าที่ ${p.thaiNum} / ๑๕`;
+      document.getElementById('cardPostureBadge').textContent = p.postureLabel;
+      document.getElementById('currentPostureTag').textContent = p.postureLabel;
+      document.getElementById('cardCompletedPill').classList.toggle('hidden', !done);
+
+      document.getElementById('cardTitle').textContent = `ท่าที่ ${p.thaiNum} ${p.name}`;
+      document.getElementById('cardSummary').textContent = p.summary;
+      document.getElementById('poseIllustrationMount').innerHTML = buildPoseArtSVG(p.id, p.strokeColor);
+      document.getElementById('cardVisualCaption').textContent = p.caption;
+
+      document.getElementById('frontPrepText').innerHTML = `<strong>ท่าเตรียม:</strong> ${p.prep}`;
+      document.getElementById('frontStepText').innerHTML = `<strong>ขั้นตอนที่ ๑:</strong> ${p.steps[0]}`;
+
+      const preBox = document.getElementById('frontPrecautionBox');
+      if (p.precaution) {
+        preBox.classList.remove('hidden');
+        document.getElementById('frontPrecautionText').textContent = `ข้อควรระวัง: ${p.precaution}`;
+      } else {
+        preBox.classList.add('hidden');
+      }
+
+      syncCompletedButtons(done);
+
+      // Back Face
+      document.getElementById('backBadgeNum').textContent = `ท่าที่ ${p.thaiNum} / ๑๕`;
+      document.getElementById('backHeading').textContent = `ท่าที่ ${p.thaiNum} ${p.name}`;
+      document.getElementById('backPrepDetail').textContent = p.prep;
+      document.getElementById('backStepsList').innerHTML = p.steps.map((st, idx) => `
+        <li id="backStepRow-${idx}" class="p-2.5 rounded-xl bg-white/90 border border-emerald-200/80 flex items-start justify-between gap-2">
+          <span><strong>${idx + 1}.</strong> ${st}</span>
+          <button
+            onclick="speakLine('ขั้นตอนที่ ${idx + 1} ... ${st.replace(/'/g, '')}', 'backStepRow-${idx}')"
+            class="px-2.5 py-1 rounded-lg bg-mossSoft text-mossDark font-heading font-bold text-xs shrink-0"
+          >
+            🔊
+          </button>
+        </li>
+      `).join('');
+      document.getElementById('backBenefitsDetail').textContent = p.benefits;
+      document.getElementById('backSenSibDetail').textContent = `เส้น${p.senSib.join(', เส้น')}`;
+
+      const bPre = document.getElementById('backPrecautionBlock');
+      if (p.precaution) {
+        bPre.classList.remove('hidden');
+        document.getElementById('backPrecautionDetail').textContent = p.precaution;
+      } else {
+        bPre.classList.add('hidden');
+      }
+
+      renderPosePills();
+      syncQueueUI();
+
+      if (autoSpeak && autoReadEnabled) {
+        setTimeout(() => toggleSpeakWholePose(), 250);
+      }
+    }
+
+    function syncCompletedButtons(done) {
+      const fBtn = document.getElementById('btnCompleteFront');
+      const bBtn = document.getElementById('btnCompleteBack');
+      if (done) {
+        fBtn.className = "col-span-2 py-3 px-3 rounded-xl bg-emerald-700 text-white font-heading font-bold text-xs sm:text-sm transition";
+        fBtn.textContent = "✓ ฝึกท่านี้สำเร็จแล้ว";
+        bBtn.className = "px-4 py-2.5 rounded-xl bg-emerald-700 text-white font-heading font-bold text-xs sm:text-sm";
+        bBtn.textContent = "✓ ฝึกท่านี้สำเร็จแล้ว";
+      } else {
+        fBtn.className = "col-span-2 py-3 px-3 rounded-xl bg-turmericSoft hover:bg-amber-200/80 border border-amber-300 text-amber-950 font-heading font-bold text-xs sm:text-sm transition";
+        fBtn.textContent = "ฝึกท่านี้สำเร็จ ✓";
+        bBtn.className = "px-4 py-2.5 rounded-xl bg-moss hover:bg-mossDark text-white font-heading font-bold text-xs sm:text-sm";
+        bBtn.textContent = "ฝึกท่านี้สำเร็จ ✓";
+      }
+    }
+
+    function flipFlashcard() {
+      isCardFlipped = !isCardFlipped;
+      document.getElementById('flashcardInner').classList.toggle('is-flipped', isCardFlipped);
+    }
+
+    function selectPoseByIndex(idx) {
+      currentIdx = idx;
+      renderFlashcard(true);
+      switchTab('flashcard');
+    }
+
+    function goNextPose() {
+      currentIdx = (currentIdx + 1) % POSES_DATA.length;
+      renderFlashcard(true);
+    }
+
+    function goPrevPose() {
+      currentIdx = (currentIdx - 1 + POSES_DATA.length) % POSES_DATA.length;
+      renderFlashcard(true);
+    }
+
+    function markPoseDoneAutomatically() {
+      const id = POSES_DATA[currentIdx].id;
+      if (!donePoseIds.has(id)) {
+        donePoseIds.add(id);
+        persistDone();
+        refreshProgressUI();
+        renderPosePills();
+        renderAllGrid();
+      }
+      document.getElementById('cardCompletedPill').classList.remove('hidden');
+      syncCompletedButtons(true);
+    }
+
+    function toggleCompletedPose() {
+      const id = POSES_DATA[currentIdx].id;
+      if (donePoseIds.has(id)) {
+        donePoseIds.delete(id);
+        showToast(`ยกเลิกสถานะสำเร็จของท่าที่ ${POSES_DATA[currentIdx].thaiNum}`, "↩️");
+      } else {
+        donePoseIds.add(id);
+        playCompletionBell();
+        showToast(`ฝึกท่าที่ ${POSES_DATA[currentIdx].thaiNum} สำเร็จแล้ว ✓`, "🎉");
+      }
+      persistDone();
+      refreshProgressUI();
+      document.getElementById('cardCompletedPill').classList.toggle('hidden', !donePoseIds.has(id));
+      syncCompletedButtons(donePoseIds.has(id));
+      renderPosePills();
+      renderAllGrid();
+    }
+
+    function persistDone() {
+      try {
+        localStorage.setItem('ruesi15_done_poses', JSON.stringify([...donePoseIds]));
+      } catch (e) {}
+    }
+
+    function refreshProgressUI() {
+      const count = donePoseIds.size;
+      document.getElementById('progressNum').textContent = count;
+      document.getElementById('progressFill').style.width = `${(count / 15) * 100}%`;
+    }
+
+    function resetProgress() {
+      donePoseIds.clear();
+      persistDone();
+      refreshProgressUI();
+      renderFlashcard(false);
+      renderAllGrid();
+      showToast("รีเซ็ตความก้าวหน้าเรียบร้อย", "🌱");
+    }
+
+    /* ============================================================================
+       7. 15-SECOND × 3-ROUND GUIDED BREATHING TIMER
+       ============================================================================ */
+    function toggleTimer() {
+      if (timerActive || inRoundGap) {
+        haltTimer();
+        stopSpeech();
+      } else {
+        beginTimer();
+      }
+    }
+
+    function beginTimer() {
+      stopSpeech();
+      if (activeRound === TOTAL_ROUNDS && secondsLeft <= 0) {
+        activeRound = 1;
+        secondsLeft = SECONDS_PER_ROUND;
+      } else if (secondsLeft <= 0) {
+        secondsLeft = SECONDS_PER_ROUND;
+      }
+
+      timerActive = true;
+      inRoundGap = false;
+      document.getElementById('timerBtnIcon').textContent = "⏸️";
+      document.getElementById('timerBtnText').textContent = `หยุดชั่วคราว (รอบที่ ${POSES_DATA[activeRound - 1].thaiNum}/๓)`;
+      renderTimerUI();
+
+      if (secondsLeft === SECONDS_PER_ROUND) {
+        const rThai = POSES_DATA[activeRound - 1].thaiNum;
+        speakBreathPrompt(`รอบที่ ${rThai} ... สูดลมหายใจเข้าลึกๆ`);
+      }
+
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        secondsLeft--;
+
+        if (secondsLeft === 10) {
+          speakBreathPrompt("กลั้นลมหายใจ ค้างท่าไว้");
+        } else if (secondsLeft === 5) {
+          speakBreathPrompt("ค่อยๆ ผ่อนลมหายใจออก");
+        }
+
+        if (secondsLeft <= 0) {
+          secondsLeft = 0;
+          renderTimerUI();
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+          timerActive = false;
+
+          if (activeRound < TOTAL_ROUNDS) {
+            playRoundBell();
+            inRoundGap = true;
+            const nextRound = activeRound + 1;
+            const nextThai = POSES_DATA[nextRound - 1].thaiNum;
+            document.getElementById('breathStageTitle').textContent = `จบรอบที่ ${POSES_DATA[activeRound - 1].thaiNum}`;
+            document.getElementById('breathStageSub').textContent = `เตรียมรอบที่ ${nextThai}...`;
+            document.getElementById('breathCueBanner').innerHTML =
+              `🔔 จบรอบแล้ว เตรียมขึ้น <strong>รอบที่ ${nextThai} / ๓</strong> ใน ๑.๕ วินาที...`;
+            speakBreathPrompt(`จบรอบ เตรียมตัวรอบที่ ${nextThai}`);
+
+            roundPauseTimeout = setTimeout(() => {
+              inRoundGap = false;
+              activeRound = nextRound;
+              secondsLeft = SECONDS_PER_ROUND;
+              beginTimer();
+            }, 1500);
+          } else {
+            playCompletionBell();
+            markPoseDoneAutomatically();
+            document.getElementById('timerBtnIcon').textContent = "▶️";
+            document.getElementById('timerBtnText').textContent = "ฝึกซ้ำอีกครั้ง (๓ รอบ)";
+            document.getElementById('breathStageTitle').textContent = "ครบ ๓ รอบแล้ว ✓";
+            document.getElementById('breathStageSub').textContent = "บันทึกสำเร็จแล้ว";
+            document.getElementById('breathCueBanner').innerHTML =
+              `🎉 <strong>ครบ ๓ รอบแล้ว!</strong> ระบบบันทึกว่าฝึกท่านี้สำเร็จแล้ว`;
+            speakBreathPrompt("ครบ ๓ รอบแล้วครับ ฝึกท่านี้สำเร็จเรียบร้อย");
+            showToast(`ฝึกท่าที่ ${POSES_DATA[currentIdx].thaiNum} ครบ ๓ รอบแล้ว ✓`, "🎉");
+          }
+          return;
+        }
+        renderTimerUI();
+      }, 1000);
+    }
+
+    function haltTimer() {
+      timerActive = false;
+      inRoundGap = false;
+      clearInterval(countdownTimer);
+      clearTimeout(roundPauseTimeout);
+      countdownTimer = null;
+      roundPauseTimeout = null;
+
+      document.getElementById('timerBtnIcon').textContent = "▶️";
+      if (activeRound === 1 && secondsLeft === SECONDS_PER_ROUND) {
+        document.getElementById('timerBtnText').textContent = "เริ่มฝึก ๓ รอบ (๑๕ วิ/รอบ)";
+      } else if (activeRound === TOTAL_ROUNDS && secondsLeft === 0) {
+        document.getElementById('timerBtnText').textContent = "ฝึกซ้ำอีกครั้ง (๓ รอบ)";
+      } else {
+        document.getElementById('timerBtnText').textContent = `ฝึกต่อ รอบที่ ${POSES_DATA[activeRound - 1].thaiNum}/๓ (${secondsLeft} วิ)`;
+      }
+    }
+
+    function resetTimer() {
+      haltTimer();
+      stopSpeech();
+      activeRound = 1;
+      secondsLeft = SECONDS_PER_ROUND;
+      renderTimerUI();
+    }
+
+    function skipToNextRound() {
+      haltTimer();
+      stopSpeech();
+      if (activeRound < TOTAL_ROUNDS) {
+        activeRound++;
+        secondsLeft = SECONDS_PER_ROUND;
+        playRoundBell();
+        renderTimerUI();
+        showToast(`ข้ามไปรอบที่ ${POSES_DATA[activeRound - 1].thaiNum} / ๓`, "⏭️");
+      } else {
+        activeRound = 1;
+        secondsLeft = SECONDS_PER_ROUND;
+        renderTimerUI();
+        showToast("เริ่มใหม่ที่รอบที่ ๑ / ๓", "↺");
+      }
+    }
+
+    function renderTimerUI() {
+      const ring = document.getElementById('timerProgressRing');
+      const orb = document.getElementById('breathingOrb');
+      const stageTitle = document.getElementById('breathStageTitle');
+      const secNum = document.getElementById('timerSecondsDisplay');
+      const stageSub = document.getElementById('breathStageSub');
+      const cueBanner = document.getElementById('breathCueBanner');
+
+      const thaiR = POSES_DATA[activeRound - 1].thaiNum;
+      document.getElementById('roundBadgeText').textContent = `รอบที่ ${thaiR} / ๓`;
+
+      for (let i = 1; i <= TOTAL_ROUNDS; i++) {
+        const ind = document.getElementById(`roundInd${i}`);
+        if (i < activeRound || (i === TOTAL_ROUNDS && secondsLeft === 0)) {
+          ind.className = "w-10 h-2.5 rounded-full bg-emerald-700 transition-all";
+        } else if (i === activeRound) {
+          ind.className = "w-10 h-2.5 rounded-full bg-turmeric transition-all";
+        } else {
+          ind.className = "w-10 h-2.5 rounded-full bg-stone-300 transition-all";
+        }
+      }
+
+      const circumference = 427.25;
+      ring.style.strokeDashoffset = circumference * (1 - secondsLeft / SECONDS_PER_ROUND);
+      secNum.textContent = secondsLeft;
+
+      if (!timerActive && secondsLeft === SECONDS_PER_ROUND) {
+        ring.style.stroke = "#2A5C4B";
+        orb.style.transform = "scale(1)";
+        orb.className = "absolute w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-mossSoft border-2 border-emerald-400 flex flex-col items-center justify-center p-2 transition-transform duration-700";
+        stageTitle.textContent = `พร้อมรอบที่ ${thaiR}`;
+        stageSub.textContent = "วินาที (5-5-5 วิ)";
+        cueBanner.innerHTML = `จังหวะหายใจต่อรอบ: <strong>สูดเข้า 5 วิ → กลั้น 5 วิ → ผ่อนออก 5 วิ</strong>`;
+        return;
+      }
+
+      if (secondsLeft >= 11) {
+        ring.style.stroke = "#0F766E";
+        orb.style.transform = "scale(1.09)";
+        orb.className = "absolute w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-teal-100 border-2 border-teal-500 flex flex-col items-center justify-center p-2 transition-transform duration-1000";
+        stageTitle.textContent = "สูดลมหายใจเข้าลึกๆ";
+        stageSub.textContent = `รอบที่ ${thaiR}/๓ • ๑๕–๑๑ วิ`;
+        cueBanner.innerHTML = `🌬️ <strong>๑๕–๑๑ วินาที:</strong> สูดลมหายใจเข้าลึกๆ พร้อมดัดร่างกายตามท่า`;
+      } else if (secondsLeft >= 6) {
+        ring.style.stroke = "#D4882A";
+        orb.style.transform = "scale(1.11)";
+        orb.className = "absolute w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-turmericSoft border-2 border-amber-500 flex flex-col items-center justify-center p-2 transition-transform duration-700";
+        stageTitle.textContent = "กลั้นลมหายใจ ค้างท่าไว้";
+        stageSub.textContent = `รอบที่ ${thaiR}/๓ • ๑๐–๖ วิ`;
+        cueBanner.innerHTML = `⏸️ <strong>๑๐–๖ วินาที:</strong> กลั้นลมหายใจ ค้างท่าไว้ แขม่วท้อง ขมิบก้น`;
+      } else if (secondsLeft >= 1) {
+        ring.style.stroke = "#2A5C4B";
+        orb.style.transform = "scale(0.95)";
+        orb.className = "absolute w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-mossSoft border-2 border-emerald-500 flex flex-col items-center justify-center p-2 transition-transform duration-1000";
+        stageTitle.textContent = "ค่อยๆ ผ่อนลมหายใจออก";
+        stageSub.textContent = `รอบที่ ${thaiR}/๓ • ๕–๑ วิ`;
+        cueBanner.innerHTML = `🍃 <strong>๕–๑ วินาที:</strong> ค่อยๆ ผ่อนลมหายใจออกช้าๆ พร้อมคลายท่าลง`;
+      }
+    }
+
+    /* ============================================================================
+       8. RANDOM WORKOUT MODE ('โหมดสุ่ม')
+       ============================================================================ */
+    function quickSpinPose() {
+      stopSpeech();
+      const btn = document.getElementById('btnQuickSpin');
+      const card = document.getElementById('flashcardInner');
+      btn.disabled = true;
+      card.classList.add('is-shuffling');
+
+      let ticks = 0;
+      const timer = setInterval(() => {
+        const randIdx = Math.floor(Math.random() * POSES_DATA.length);
+        currentIdx = randIdx;
+        renderPosePills();
+        document.getElementById('cardNumberBadge').textContent = `กำลังสุ่ม... ท่าที่ ${POSES_DATA[randIdx].thaiNum}`;
+        document.getElementById('cardTitle').textContent = POSES_DATA[randIdx].name;
+        playShuffleTick();
+        ticks++;
+
+        if (ticks >= 10) {
+          clearInterval(timer);
+          card.classList.remove('is-shuffling');
+          btn.disabled = false;
+          renderFlashcard(false);
+          playRoundBell();
+          const p = POSES_DATA[currentIdx];
+          showToast(`สุ่มได้ท่าที่ ${p.thaiNum} ${p.name}`, "🎲");
+          if (autoReadEnabled) {
+            toggleSpeakWholePose();
+          } else {
+            speakBreathPrompt(`สุ่มได้ ${p.spokenTitle}`);
+          }
+        }
+      }, 75);
+    }
+
+    function initRandomMode() {
+      renderSingleRandomCard(0);
+      generateWorkoutSet();
+    }
+
+    function renderSingleRandomCard(idx) {
+      randomPickIdx = idx;
+      const p = POSES_DATA[idx];
+      document.getElementById('singleRandomSvg').innerHTML = buildPoseArtSVG(p.id, p.strokeColor);
+      document.getElementById('singleRandomNum').textContent = `ท่าที่ ${p.thaiNum}`;
+      document.getElementById('singleRandomName').textContent = `ท่าที่ ${p.thaiNum} ${p.name}`;
+      document.getElementById('singleRandomMeta').textContent = p.postureLabel;
+    }
+
+    function spinSingleRandom() {
+      stopSpeech();
+      const box = document.getElementById('singleRandomBox');
+      box.classList.add('is-shuffling');
+      let ticks = 0;
+      const timer = setInterval(() => {
+        renderSingleRandomCard(Math.floor(Math.random() * POSES_DATA.length));
+        playShuffleTick();
+        ticks++;
+        if (ticks >= 10) {
+          clearInterval(timer);
+          box.classList.remove('is-shuffling');
+          playRoundBell();
+          speakBreathPrompt(`สุ่มได้ ${POSES_DATA[randomPickIdx].spokenTitle}`);
+        }
+      }, 75);
+    }
+
+    function practiceSingleRandom() {
+      exitQueue();
+      selectPoseByIndex(randomPickIdx);
+    }
+
+    function setWorkoutCount(cnt) {
+      setSize = cnt;
+      document.querySelectorAll('.cnt-btn').forEach(b => {
+        if (parseInt(b.dataset.cnt, 10) === cnt) {
+          b.className = "cnt-btn py-2 rounded-xl font-heading font-bold text-xs sm:text-sm bg-moss text-white border border-moss";
+        } else {
+          b.className = "cnt-btn py-2 rounded-xl font-heading font-bold text-xs sm:text-sm bg-white border border-stone-300 text-stone-700";
+        }
+      });
+      generateWorkoutSet();
+    }
+
+    function generateWorkoutSet() {
+      const focus = document.getElementById('focusFilterSelect').value;
+      let pool = POSES_DATA.map((p, idx) => ({ p, idx }));
+
+      if (focus === 'sitting') pool = pool.filter(x => x.p.posture === 'นั่ง');
+      else if (focus === 'upper') pool = pool.filter(x => x.p.groups.includes('upper'));
+      else if (focus === 'lower') pool = pool.filter(x => x.p.groups.includes('lower'));
+
+      // Fisher-Yates shuffle guarantees non-repeating poses
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      const selected = pool.slice(0, Math.min(setSize, pool.length));
+      generatedQueueIndices = selected.map(x => x.idx);
+
+      document.getElementById('workoutSetList').innerHTML = selected.map((item, pos) => `
+        <div class="rounded-2xl bg-cream border border-stone-200 p-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-moss text-white font-heading font-bold text-xs flex items-center justify-center shrink-0">
+              ${pos + 1}
+            </span>
+            <div class="min-w-0">
+              <p class="font-heading font-bold text-xs sm:text-sm text-ink truncate">
+                ท่าที่ ${item.p.thaiNum} ${item.p.name}
+              </p>
+              <p class="text-[11px] text-stone-600">${item.p.postureLabel}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              onclick="speakBreathPrompt('${item.p.spokenTitle} ... ${item.p.summary}')"
+              class="px-2.5 py-1.5 rounded-xl bg-turmericSoft border border-amber-300 text-amber-950 font-heading font-bold text-xs"
+              title="ฟังเสียง"
+            >
+              🔊
+            </button>
+            <button
+              onclick="selectPoseByIndex(${item.idx})"
+              class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-mossSoft border border-stone-300 text-mossDark font-heading font-bold text-xs"
+            >
+              ฝึกท่านี้
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function startSequentialWorkout() {
+      if (!generatedQueueIndices.length) generateWorkoutSet();
+      activeQueueIndices = [...generatedQueueIndices];
+      activeQueuePos = 0;
+      currentIdx = activeQueueIndices[0];
+      renderFlashcard(true);
+      switchTab('flashcard');
+      playRoundBell();
+      showToast(`เริ่มฝึกชุดสุ่ม ${activeQueueIndices.length} ท่าต่อเนื่อง`, "🎯");
+    }
+
+    function syncQueueUI() {
+      const banner = document.getElementById('workoutQueueBanner');
+      if (!activeQueueIndices.length) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden');
+      document.getElementById('qStepNum').textContent = activeQueuePos + 1;
+      document.getElementById('qTotalNum').textContent = activeQueueIndices.length;
+      document.getElementById('qSequenceText').textContent =
+        "ลำดับ: " + activeQueueIndices.map((idx, i) =>
+          i === activeQueuePos ? `[ท่าที่ ${POSES_DATA[idx].thaiNum}]` : `ท่าที่ ${POSES_DATA[idx].thaiNum}`
+        ).join(" → ");
+    }
+
+    function advanceQueue() {
+      if (!activeQueueIndices.length) return;
+      if (activeQueuePos < activeQueueIndices.length - 1) {
+        activeQueuePos++;
+        currentIdx = activeQueueIndices[activeQueuePos];
+        renderFlashcard(true);
+        playRoundBell();
+      } else {
+        playCompletionBell();
+        speakBreathPrompt("ฝึกครบชุดสุ่มเรียบร้อยแล้วครับ");
+        showToast("ฝึกครบชุดสุ่มเรียบร้อยแล้ว 🎉", "🏆");
+        exitQueue();
+      }
+    }
+
+    function exitQueue() {
+      activeQueueIndices = [];
+      activeQueuePos = 0;
+      syncQueueUI();
+    }
+
+    /* ============================================================================
+       9. ALL 15 POSES GRID, SEN SIB & QR SHARE
+       ============================================================================ */
+    let allGridFilter = 'all';
+
+    function filterAllGrid(f) {
+      allGridFilter = f;
+      document.querySelectorAll('.ag-btn').forEach(btn => {
+        if (btn.dataset.ag === f) {
+          btn.className = "ag-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-bold bg-moss text-white";
+        } else {
+          btn.className = "ag-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-bold bg-stone-100 text-stone-700 hover:bg-stone-200";
+        }
+      });
+      renderAllGrid();
+    }
+
+    function renderAllGrid() {
+      const kw = (document.getElementById('allGridSearch')?.value || '').trim().toLowerCase();
+      const mount = document.getElementById('allGridMount');
+
+      const items = POSES_DATA.filter(p => {
+        const matchPosture = allGridFilter === 'all' || p.posture === allGridFilter;
+        const matchKw = !kw ||
+          p.name.toLowerCase().includes(kw) ||
+          p.summary.toLowerCase().includes(kw) ||
+          p.benefits.toLowerCase().includes(kw) ||
+          `ท่าที่ ${p.thaiNum}`.includes(kw) ||
+          `ท่าที่ ${p.id}`.includes(kw);
+        return matchPosture && matchKw;
+      });
+
+      if (!items.length) {
+        mount.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-stone-200 p-8 text-center text-stone-500">ไม่พบท่าที่ค้นหา</div>`;
+        return;
+      }
+
+      mount.innerHTML = items.map(p => {
+        const idx = POSES_DATA.findIndex(x => x.id === p.id);
+        const done = donePoseIds.has(p.id);
+        return `
+          <div
+            onclick="selectPoseByIndex(${idx})"
+            class="cursor-pointer group rounded-3xl bg-white border ${done ? 'border-emerald-500' : 'border-stone-200/90 hover:border-emerald-400'} p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-3 py-1 rounded-full bg-moss text-white font-heading font-bold text-xs">
+                  ท่าที่ ${p.thaiNum}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    onclick="event.stopPropagation(); speakBreathPrompt('${p.spokenTitle} ... ${p.summary}')"
+                    class="px-2.5 py-1 rounded-full bg-turmericSoft hover:bg-amber-200 border border-amber-300 text-amber-950 font-heading font-bold text-xs"
+                  >
+                    🔊 ฟังเสียง
+                  </button>
+                  ${done ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-heading font-bold text-xs">✓</span>' : ''}
+                </div>
+              </div>
+
+              <div class="h-32 rounded-2xl bg-cream border border-stone-200/80 p-2 flex items-center justify-center mb-3 group-hover:scale-[1.02] transition-transform">
+                ${buildPoseArtSVG(p.id, p.strokeColor)}
+              </div>
+
+              <h3 class="font-heading font-bold text-base text-ink group-hover:text-moss transition leading-snug">
+                ท่าที่ ${p.thaiNum} ${p.name}
+              </h3>
+              <p class="text-xs sm:text-sm text-stone-600 mt-1 line-clamp-2">
+                ${p.summary}
+              </p>
+            </div>
+
+            <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between text-xs font-heading font-bold text-moss">
+              <span>${p.postureLabel}</span>
+              <span>เปิดบัตรคำ →</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSenSibList() {
+      const kw = (document.getElementById('senSibSearch')?.value || '').trim().toLowerCase();
+      const mount = document.getElementById('senSibMount');
+
+      const list = SEN_SIB_LIST.filter(s => {
+        const lineText = s.pathway || s.pathText || '';
+        return !kw ||
+          s.name.toLowerCase().includes(kw) ||
+          lineText.toLowerCase().includes(kw) ||
+          s.symptom.toLowerCase().includes(kw);
+      });
+
+      if (!list.length) {
+        mount.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-stone-200 p-8 text-center text-stone-500">ไม่พบเส้นประธานสิบที่ตรงกับคำค้นหา</div>`;
+        return;
+      }
+
+      mount.innerHTML = list.map(s => {
+        const pathDesc = s.pathway || s.pathText || '';
+        return `
+          <div class="rounded-3xl bg-white border border-stone-200/90 p-5 shadow-2xs flex flex-col justify-between space-y-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-heading font-bold text-base sm:text-lg text-mossDark">${s.name}</h3>
+                <button
+                  onclick="speakBreathPrompt('${s.name} ... จุดกำเนิด${s.origin} ... ${pathDesc} ... อาการเมื่อลมติดขัดคือ ${s.symptom}')"
+                  class="px-3 py-1 rounded-xl bg-turmericSoft hover:bg-amber-200 border border-amber-300 text-amber-950 font-heading font-bold text-xs shrink-0"
+                >
+                  🔊 ฟังเสียง
+                </button>
+              </div>
+              <p class="text-xs font-heading font-bold text-moss mt-1">📍 จุดเริ่มต้น: ${s.origin}</p>
+              <p class="text-xs sm:text-sm text-stone-700 mt-1.5 leading-relaxed">
+                <strong>แนวทางเดินเส้น:</strong> ${pathDesc}
+              </p>
+              <p class="text-xs sm:text-sm text-amber-950 bg-turmericSoft/80 border border-amber-200 rounded-xl px-3 py-2 mt-2">
+                <strong>อาการที่เกี่ยวข้อง:</strong> ${s.symptom}
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs font-heading font-bold text-stone-600 mb-1.5">ท่าฤาษีดัดตนที่เกี่ยวข้อง:</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${s.poses.map(num => `
+                  <button
+                    onclick="selectPoseByIndex(${num - 1})"
+                    class="px-3 py-1.5 rounded-xl bg-mossSoft hover:bg-moss text-mossDark hover:text-white border border-emerald-300 font-heading font-bold text-xs transition"
+                  >
+                    ท่าที่ ${POSES_DATA[num - 1].thaiNum}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function initQrShare() {
+      const SHARE_URL = 'https://claude.ai/artifact/9bs3UdcUDik3fUyJmGW732';
+      document.getElementById('qrLinkInput').value = SHARE_URL;
+      renderQrSvg(SHARE_URL);
+    }
+
+    function initQrShareLegacy() {
+      const url = window.location.href && window.location.href.startsWith('http')
+        ? window.location.href
+        : 'https://sites.google.com/view/ruesi-15-move';
+      document.getElementById('qrLinkInput').value = url;
+      renderQrSvg(url);
+    }
+
+    function renderQrSvg(urlText) {
+      const mount = document.getElementById('qrCanvasSvg');
+      const val = (urlText || '').trim();
+      if (!val) { mount.innerHTML = '<span class="text-xs text-stone-500">ใส่ลิงก์เพื่อสร้าง QR</span>'; return; }
+      try {
+        const qr = qrcode(0, 'M');
+        qr.addData(val);
+        qr.make();
+        mount.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 4, scalable: true });
+        const svg = mount.querySelector('svg');
+        if (svg) { svg.setAttribute('class', 'w-full h-full'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'QR Code สำหรับเปิดหน้าฝึกฤาษีดัดตน'); }
+      } catch (e) {
+        mount.innerHTML = '<span class="text-xs text-rose-700">สร้าง QR ไม่สำเร็จ ลิงก์ยาวเกินไป</span>';
+      }
+    }
+
+    function renderQrSvgLegacy(urlText) {
+      const mount = document.getElementById('qrCanvasSvg');
+      const val = (urlText || '').trim() || 'https://sites.google.com/view/ruesi-15-move';
+      let hash = 2166136261;
+      for (let i = 0; i < val.length; i++) {
+        hash ^= val.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const gridSize = 25;
+      let rects = '';
+      for (let r = 0; r < gridSize; r++) {
+        for (let c = 0; c < gridSize; c++) {
+          const isFinder =
+            (r < 8 && c < 8) ||
+            (r < 8 && c >= gridSize - 8) ||
+            (r >= gridSize - 8 && c < 8);
+          if (isFinder) continue;
+          const v = Math.abs((hash ^ (r * 73856093) ^ (c * 19349663) ^ ((r * c) * 83492791)) >> 3);
+          if ((v % 5) < 2) {
+            rects += `<rect x="${12 + c * 4}" y="${12 + r * 4}" width="3.7" height="3.7" rx="0.6"/>`;
+          }
+        }
+      }
+
+      mount.innerHTML = `
+        <svg viewBox="0 0 124 124" class="w-full h-full" fill="#1C4134">
+          <rect x="12" y="12" width="28" height="28" rx="3" fill="none" stroke="#1C4134" stroke-width="4"/>
+          <rect x="19" y="19" width="14" height="14" rx="1.5"/>
+          <rect x="84" y="12" width="28" height="28" rx="3" fill="none" stroke="#1C4134" stroke-width="4"/>
+          <rect x="91" y="19" width="14" height="14" rx="1.5"/>
+          <rect x="12" y="84" width="28" height="28" rx="3" fill="none" stroke="#1C4134" stroke-width="4"/>
+          <rect x="19" y="91" width="14" height="14" rx="1.5"/>
+          ${rects}
+        </svg>
+      `;
+    }
+
+    function copyShareLink() {
+      const inp = document.getElementById('qrLinkInput');
+      inp.select();
+      inp.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast("คัดลอกลิงก์สำหรับแชร์แล้ว", "📋");
+      } catch (e) {}
+    }
+
+    /* ============================================================================
+       10. TABS, FONT SIZE, KEYBOARD/TOUCH & TOAST
+       ============================================================================ */
+    function switchTab(tabName) {
+      ['flashcard', 'random', 'grid', 'sensib', 'qr'].forEach(t => {
+        document.getElementById(`tab-panel-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = "nav-tab shrink-0 px-3.5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition flex items-center gap-1.5 bg-moss text-white shadow-2xs";
+        } else {
+          btn.className = "nav-tab shrink-0 px-3.5 py-2.5 rounded-xl font-heading font-bold text-xs sm:text-sm transition flex items-center gap-1.5 text-stone-700 hover:bg-stone-100";
+        }
+      });
+    }
+
+    function setFontSize(mode) {
+      fontMode = mode;
+      try { localStorage.setItem('ruesi15_font_mode', mode); } catch (e) {}
+      applyFontSizeUI(mode);
+      const text = mode === 'normal' ? 'ปกติ' : mode === 'large' ? 'ใหญ่' : 'ใหญ่พิเศษ';
+      showToast(`ปรับขนาดตัวอักษรเป็น "${text}"`, "🔤");
+    }
+
+    function applyFontSizeUI(mode) {
+      const root = document.documentElement;
+      root.classList.remove('size-normal', 'size-large', 'size-xlarge');
+      root.classList.add(`size-${mode}`);
+
+      document.querySelectorAll('.sz-btn').forEach(btn => {
+        if (btn.dataset.sz === mode) {
+          btn.className = "sz-btn px-2.5 py-1.5 rounded-lg text-xs font-heading font-bold bg-moss text-white shadow-2xs transition";
+        } else {
+          btn.className = "sz-btn px-2.5 py-1.5 rounded-lg text-xs font-heading font-bold text-stone-700 hover:bg-white transition";
+        }
+      });
+    }
+
+    function bindEvents() {
+      document.addEventListener('keydown', e => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        if (e.key === 'ArrowRight') goNextPose();
+        if (e.key === 'ArrowLeft') goPrevPose();
+      });
+
+      let startX = 0;
+      const stage = document.getElementById('flashcardInner');
+      stage.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
+      stage.addEventListener('touchend', e => {
+        const diff = e.changedTouches[0].screenX - startX;
+        if (Math.abs(diff) > 65) {
+          if (diff < 0) goNextPose();
+          else goPrevPose();
+        }
+      }, { passive: true });
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = "✨") {
+      const box = document.getElementById('toastNotification');
+      document.getElementById('toastContent').textContent = msg;
+      document.getElementById('toastSymbol').textContent = icon;
+      box.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('opacity-0', 'translate-y-2'), 2500);
+    }
+
+    /* ============================================================================
+       11. WEB AUDIO API THAI TRADITIONAL WELLNESS ENSEMBLE SYNTHESIZER
+       ============================================================================ */
+    let audioContext = null;
+    let musicMasterGain = null;
+    let echoDelay = null;
+    let natureGainNode = null;
+    let musicPlaying = false;
+    let ensembleTimer = null;
+    let currentSongKey = 'lao_duang_duen';
+    let stepIndex = 0;
+
+    const FREQS = {
+      C3: 130.81, E3: 164.81, G3: 196.00, A3: 220.00,
+      C4: 261.63, D4: 293.66, E4: 329.63, G4: 392.00, A4: 440.00,
+      C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99
+    };
+
+    const MELODIES = {
+      lao_duang_duen: {
+        tempo: 620,
+        notes: [
+          { k: 'E4', g: 'C3', c: 'ching' }, { k: 'G4', g: null, c: null },
+          { k: 'A4', g: null, c: 'chap' },  { k: 'C5', g: 'A3', c: null },
+          { k: 'A4', g: null, c: 'ching' }, { k: 'G4', g: null, c: null },
+          { k: 'E4', g: 'G3', c: 'chap' },  { k: 'D4', g: null, c: null },
+          { k: 'C4', g: 'C3', c: 'ching' }, { k: 'D4', g: null, c: null },
+          { k: 'E4', g: null, c: 'chap' },  { k: 'G4', g: 'E3', c: null },
+          { k: 'E4', g: null, c: 'ching' }, { k: 'D4', g: null, c: null },
+          { k: 'C4', g: 'C3', c: 'chap' },  { k: null, g: null, c: null }
+        ]
+      },
+      kangkaw_kin_kluay: {
+        tempo: 460,
+        notes: [
+          { k: 'G4', g: 'C3', c: 'ching' }, { k: 'A4', g: null, c: null },
+          { k: 'G4', g: null, c: 'chap' },  { k: 'E4', g: 'E3', c: null },
+          { k: 'G4', g: null, c: 'ching' }, { k: 'C5', g: null, c: null },
+          { k: 'A4', g: 'A3', c: 'chap' },  { k: 'G4', g: null, c: null },
+          { k: 'E4', g: 'G3', c: 'ching' }, { k: 'D4', g: null, c: null },
+          { k: 'E4', g: null, c: 'chap' },  { k: 'G4', g: 'C3', c: null },
+          { k: 'D4', g: null, c: 'ching' }, { k: 'C4', g: null, c: 'chap' },
+          { k: null, g: null, c: null }
+        ]
+      },
+      meditation_bell: {
+        tempo: 1100,
+        notes: [
+          { k: 'C4', g: 'C3', c: 'ching' }, { k: null, g: null, c: null },
+          { k: 'G4', g: null, c: null },    { k: null, g: null, c: null },
+          { k: 'A4', g: 'A3', c: null },    { k: null, g: null, c: null },
+          { k: 'E4', g: 'E3', c: 'ching' }, { k: null, g: null, c: null },
+          { k: 'D4', g: 'G3', c: null },    { k: null, g: null, c: null },
+          { k: 'C4', g: 'C3', c: null },    { k: null, g: null, c: null }
+        ]
+      }
+    };
+
+    function ensureAudioEngine() {
+      if (audioContext) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      audioContext = new AudioCtx();
+
+      musicMasterGain = audioContext.createGain();
+      musicMasterGain.gain.value = parseFloat(document.getElementById('musicVolume').value || 0.4);
+
+      echoDelay = audioContext.createDelay(1.0);
+      echoDelay.delayTime.value = 0.34;
+      const fb = audioContext.createGain();
+      fb.gain.value = 0.3;
+      const lp = audioContext.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 1800;
+
+      echoDelay.connect(lp);
+      lp.connect(fb);
+      fb.connect(echoDelay);
+      lp.connect(musicMasterGain);
+      musicMasterGain.connect(audioContext.destination);
+
+      const samples = audioContext.sampleRate * 3;
+      const noiseBuf = audioContext.createBuffer(1, samples, audioContext.sampleRate);
+      const ch = noiseBuf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < samples; i++) {
+        const w = Math.random() * 2 - 1;
+        b0 = 0.997 * b0 + w * 0.029;
+        b1 = 0.985 * b1 + w * 0.032;
+        b2 = 0.950 * b2 + w * 0.048;
+        ch[i] = (b0 + b1 + b2) * 0.12;
+      }
+
+      const src = audioContext.createBufferSource();
+      src.buffer = noiseBuf;
+      src.loop = true;
+
+      const bpf = audioContext.createBiquadFilter();
+      bpf.type = 'bandpass';
+      bpf.frequency.value = 400;
+
+      natureGainNode = audioContext.createGain();
+      natureGainNode.gain.value = document.getElementById('natureCheck').checked ? 0.12 : 0;
+
+      src.connect(bpf);
+      bpf.connect(natureGainNode);
+      natureGainNode.connect(musicMasterGain);
+      src.start();
+    }
+
+    function setMusicDucking(isSpeaking) {
+      if (!musicMasterGain || !audioContext || !musicPlaying) return;
+      const baseVol = parseFloat(document.getElementById('musicVolume').value || 0.4);
+      const targetVol = isSpeaking ? baseVol * 0.22 : baseVol;
+      musicMasterGain.gain.setTargetAtTime(targetVol, audioContext.currentTime, 0.15);
+    }
+
+    function triggerKhim(freq, dur = 2.0, peak = 0.2) {
+      if (!audioContext) return;
+      const now = audioContext.currentTime;
+      [
+        { mult: 1, gain: peak, wave: 'triangle' },
+        { mult: 1.003, gain: peak * 0.55, wave: 'sine' },
+        { mult: 2, gain: peak * 0.3, wave: 'sine' }
+      ].forEach(p => {
+        const osc = audioContext.createOscillator();
+        const g = audioContext.createGain();
+        osc.type = p.wave;
+        osc.frequency.setValueAtTime(freq * p.mult, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(p.gain, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(musicMasterGain);
+        g.connect(echoDelay);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      });
+    }
+
+    function triggerGong(freq) {
+      if (!audioContext) return;
+      const now = audioContext.currentTime;
+      const osc = audioContext.createOscillator();
+      const g = audioContext.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.22, now + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+      osc.connect(g);
+      g.connect(musicMasterGain);
+      osc.start(now);
+      osc.stop(now + 2.9);
+    }
+
+    function triggerChing(beatType) {
+      if (!audioContext) return;
+      const now = audioContext.currentTime;
+      const len = beatType === 'ching' ? 0.85 : 0.13;
+      [2480, 3720].forEach((f, i) => {
+        const osc = audioContext.createOscillator();
+        const g = audioContext.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.022 / (i + 1), now + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + len);
+        osc.connect(g);
+        g.connect(musicMasterGain);
+        osc.start(now);
+        osc.stop(now + len + 0.02);
+      });
+    }
+
+    function playRoundBell() {
+      try {
+        ensureAudioEngine();
+        if (audioContext.state === 'suspended') audioContext.resume();
+        triggerKhim(FREQS.C5, 1.8, 0.22);
+      } catch (e) {}
+    }
+
+    function playCompletionBell() {
+      try {
+        ensureAudioEngine();
+        if (audioContext.state === 'suspended') audioContext.resume();
+        triggerKhim(FREQS.C5, 1.8, 0.22);
+        setTimeout(() => triggerKhim(FREQS.E5, 1.9, 0.2), 140);
+        setTimeout(() => triggerKhim(FREQS.G5, 2.2, 0.2), 280);
+      } catch (e) {}
+    }
+
+    function playShuffleTick() {
+      if (!musicPlaying || !audioContext) return;
+      triggerKhim(FREQS.G5, 0.25, 0.08);
+    }
+
+    function toggleMusic() {
+      ensureAudioEngine();
+      if (audioContext.state === 'suspended') audioContext.resume();
+
+      musicPlaying = !musicPlaying;
+      const btn = document.getElementById('btnMusicToggle');
+      const bar = document.getElementById('musicMixerBar');
+      const label = document.getElementById('musicLabel');
+
+      if (musicPlaying) {
+        btn.className = "px-3.5 py-2 rounded-xl bg-turmeric text-white border border-amber-600 active:scale-95 transition text-xs sm:text-sm font-heading font-bold flex items-center gap-1.5 shadow-2xs";
+        label.textContent = "ดนตรีไทย: เปิด";
+        bar.classList.remove('hidden');
+        if (natureGainNode) natureGainNode.gain.value = document.getElementById('natureCheck').checked ? 0.12 : 0;
+        startEnsembleLoop();
+      } else {
+        btn.className = "px-3.5 py-2 rounded-xl bg-turmericSoft hover:bg-amber-200/80 border border-amber-300 text-amber-950 active:scale-95 transition text-xs sm:text-sm font-heading font-bold flex items-center gap-1.5";
+        label.textContent = "ดนตรีไทย: ปิด";
+        clearInterval(ensembleTimer);
+        if (natureGainNode) natureGainNode.gain.value = 0;
+      }
+    }
+
+    function startEnsembleLoop() {
+      clearInterval(ensembleTimer);
+      const mel = MELODIES[currentSongKey];
+      stepIndex = 0;
+
+      const playStep = () => {
+        if (!musicPlaying) return;
+        const item = mel.notes[stepIndex % mel.notes.length];
+        if (item.k && FREQS[item.k]) triggerKhim(FREQS[item.k]);
+        if (item.g && FREQS[item.g]) triggerGong(FREQS[item.g]);
+        if (item.c) triggerChing(item.c);
+        stepIndex++;
+      };
+
+      playStep();
+      ensembleTimer = setInterval(playStep, mel.tempo);
+    }
+
+    function selectSong(key) {
+      currentSongKey = key;
+      if (musicPlaying) startEnsembleLoop();
+    }
+
+    function toggleNature(enabled) {
+      if (natureGainNode && musicPlaying) {
+        natureGainNode.gain.value = enabled ? 0.12 : 0;
+      }
+    }
+
+    function setMusicVolume(v) {
+      if (musicMasterGain) {
+        musicMasterGain.gain.value = parseFloat(v);
+      }
+    }
+  </script>
+</body>
+</html>
